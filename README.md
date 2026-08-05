@@ -64,7 +64,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3010](http://localhost:3010)
+will be hosted soon 
 
 ### AI Configuration
 
