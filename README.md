@@ -1,5 +1,3 @@
-# Belagavi CityPulse
-
 Civic intelligence platform for **Belagavi, Karnataka** — water supply
 intelligence (hero module), traffic management, risk zones, and cross-system
 city metabolism. All AI reasoning powered by **Google Gemma 4** with a
@@ -24,6 +22,33 @@ belagavi-city/
 | Traffic Mood | `/traffic-mood` | Event-based congestion prediction + car simulation |
 | Traffic Management | `/traffic` | Signal timing, ambulance green corridor, junction grid |
 | City Metabolism | `/metabolism` | Cross-system cascade + Belagavi stress tests (monsoon nallah flood, summer water stress, Ganesh/Dasara) |
+
+<img width="1273" height="805" alt="Screenshot 2026-12-07 201701" src="https://github.com/user-attachments/assets/6a4376d7-2f94-4ad8-95ee-6e5a67242a17" />
+
+
+
+
+<img width="1415" height="852" alt="Screenshot 2026-12-07 201722" src="https://github.com/user-attachments/assets/22d9f3e8-8a44-43cb-9ea1-1c3102ffc19e" />
+
+
+
+
+<img width="1401" height="812" alt="image" src="https://github.com/user-attachments/assets/ae642951-7567-4065-aac3-08c175742288" />
+
+
+
+
+<img width="1407" height="757" alt="Screenshot 2026-12-07 201756" src="https://github.com/user-attachments/assets/11bf834a-b98d-4e21-b77b-0d05a752b4f6" />
+
+
+
+
+
+<img width="1401" height="812" alt="Screenshot 2026-12-07 201815" src="https://github.com/user-attachments/assets/a8e3e4f5-fb6c-4751-9e56-46bf521a50ca" />
+
+
+
+
 
 ## Quick Start
 
