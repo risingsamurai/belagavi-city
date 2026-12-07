@@ -21,7 +21,7 @@ export default function SignInPage() {
     if (!canSubmit) return;
     setLoading(true);
     // Auth not yet connected — placeholder only
-    console.log("[DystopiaCITY] Sign-in attempted. Auth not yet connected.");
+    console.log("[Belagavi CityPulse] Sign-in attempted. Auth not yet connected.");
     setTimeout(() => {
       setLoading(false);
       router.push("/agent"); // Redirect to main dashboard after successful login
@@ -37,7 +37,7 @@ export default function SignInPage() {
       </div>
 
       <div className="login-branding">
-        <h1 className="login-brand-title">DystopiaCITY</h1>
+        <h1 className="login-brand-title">Belagavi CityPulse</h1>
         <p className="login-brand-subtitle">Sign in to your dashboard</p>
       </div>
 

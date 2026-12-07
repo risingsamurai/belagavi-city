@@ -3,7 +3,7 @@
 /**
  * App-level Dystopia simulation engine — TWO-JUNCTION layout.
  *
- * Six real Caltrans D8 I-10 camera feeds, renamed camera_1 through camera_6:
+ * Six stand-in Caltrans D8 I-10 camera feeds (California), renamed camera_1 through camera_6:
  *   Junction A (left,  center 320×320): camera_1 North arm, camera_2 West arm,  camera_3 South arm
  *   Junction B (right, center 960×320): camera_4 North arm, camera_5 East arm,  camera_6 South arm
  *   Connecting road links the two junctions horizontally at y=320.
@@ -1425,7 +1425,7 @@ export function DystopiaProvider({ children }: { children: ReactNode }) {
     runningRef.current = true;
     setRunning(true);
     setLog([]);
-    pushLog("▶ Dystopia simulation started — two junctions, six cameras");
+    pushLog("▶ Junction simulation started — two junctions, six cameras");
     for (const r of ROADS) {
       if (!roadFeedAvailable(r)) {
         pushLog(`⚠️ ${r.replace("_", " ")} unavailable — fallback traffic`);

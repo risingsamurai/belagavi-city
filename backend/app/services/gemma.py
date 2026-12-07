@@ -502,10 +502,10 @@ class GemmaService:
 
         return (
             json.dumps({
-                "response": "DystopiaCITY AI is operating in offline mode. Configure GOOGLE_API_KEY or Ollama for live Gemma 4 responses."
+                "response": "Belagavi CityPulse AI is operating in offline mode. Configure GOOGLE_API_KEY or Ollama for live Gemma 4 responses."
             })
             if json_mode
-            else "DystopiaCITY offline mode: configure GOOGLE_API_KEY or Ollama for live Gemma 4."
+            else "Belagavi CityPulse offline mode: configure GOOGLE_API_KEY or Ollama for live Gemma 4."
         )
 
     def _water_fallback(self, user_prompt: str) -> dict:
@@ -539,13 +539,13 @@ class GemmaService:
         return {
             "predictions": [
                 {
-                    "road": "MG Road",
+                    "road": "College Road",
                     "severity": "high",
                     "hours_before_surge": 2,
                     "reasoning": "Cricket match and festival crowd expected; historical patterns show 40% congestion spike.",
                 },
                 {
-                    "road": "Ring Road East",
+                    "road": "NH-48 corridor",
                     "severity": "medium",
                     "hours_before_surge": 1.5,
                     "reasoning": "School dismissal overlaps with event traffic on parallel corridor.",

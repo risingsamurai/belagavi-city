@@ -5,8 +5,8 @@ import { getCached, setCache } from "./cache";
 const CACHE_KEY = "waterlevels-karnataka";
 const TTL_MS = 15 * 60 * 1000;
 
-/** Krishna Raja Sagar — primary reservoir serving Bengaluru region */
-const KRS_RESERVOIR = "Krishna Raja Sagar";
+/** Hidkal Dam — primary bulk-water source for Belagavi (Ghataprabha basin) */
+const KRS_RESERVOIR = "Hidkal";
 
 const FALLBACK: WaterLevelReading = {
   reservoirName: KRS_RESERVOIR,
@@ -82,7 +82,7 @@ async function fetchFromDataGovIn(apiKey: string): Promise<WaterLevelReading> {
   const records = body.records ?? [];
   const krs = records.find((r) => {
     const name = (r.reservoir ?? r.reservoir_name ?? "").toLowerCase();
-    return name.includes("krishna") || name.includes("krs");
+    return name.includes("hidkal") || name.includes("krs");
   }) ?? records[0];
 
   if (!krs) throw new Error("No Karnataka reservoir records returned");
@@ -108,7 +108,7 @@ async function fetchFromDataGovIn(apiKey: string): Promise<WaterLevelReading> {
 async function scrapeCwcBulletin(): Promise<WaterLevelReading> {
   const res = await fetch("https://cwc.gov.in/en/reservoir-storage-bulletin", {
     signal: AbortSignal.timeout(15_000),
-    headers: { "User-Agent": "DystopiaCITY/1.0 (smart-city-demo; contact@example.com)" },
+    headers: { "User-Agent": "Belagavi-CityPulse/1.0 (smart-city-demo; contact@example.com)" },
     next: { revalidate: 900 },
   });
 
@@ -130,7 +130,7 @@ async function scrapeCwcBulletin(): Promise<WaterLevelReading> {
       .get();
 
     const rowText = cells.join(" ").toLowerCase();
-    if (!rowText.includes("krishna") && !rowText.includes("krs")) return;
+    if (!rowText.includes("hidkal") && !rowText.includes("krs")) return;
 
     for (const cell of cells) {
       const levelMatch = cell.match(/(\d+\.?\d*)\s*m/i);
@@ -144,7 +144,7 @@ async function scrapeCwcBulletin(): Promise<WaterLevelReading> {
   if (dateText) lastUpdated = dateText;
 
   if (levelM === null && capacityPct === null) {
-    throw new Error("Could not parse KRS data from CWC bulletin HTML");
+    throw new Error("Could not parse reservoir data from CWC bulletin HTML");
   }
 
   return {

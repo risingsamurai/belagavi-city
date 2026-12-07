@@ -6,7 +6,7 @@ from pathlib import Path
 
 from app.services.data_sources import DataTier, source_badge
 
-DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "bengaluru_canonical.json"
+DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "belagavi_canonical.json"
 
 
 @lru_cache(maxsize=1)
@@ -32,7 +32,7 @@ def get_household_size() -> float:
 def get_locations_payload(city_name: str | None = None) -> dict:
     city = load_canonical_city()
     return {
-        "city": city_name or city.get("city", "Bengaluru"),
+        "city": city_name or city.get("city", "Belagavi"),
         "wards": [
             {
                 "name": ward["name"],
@@ -44,5 +44,5 @@ def get_locations_payload(city_name: str | None = None) -> dict:
             for ward in city.get("wards", [])
         ],
         "roads": city.get("roads", []),
-        **source_badge(DataTier.REPORTED, "Canonical Bengaluru ward/road anchors (census + OSM names)"),
+        **source_badge(DataTier.REPORTED, "Canonical Belagavi ward/road anchors (OSM names, approximate ward grouping)"),
     }

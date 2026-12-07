@@ -63,7 +63,7 @@ export const MODULE_METADATA: Record<string, { label: string; description: strin
     icon: "Crosshair",
   },
   "/dystopia": {
-    label: "Dystopia View",
+    label: "Junction View",
     description: "Assess city-wide live camera feeds and synthetic emergency diagnostics.",
     href: "/dystopia",
     color: "text-rose-400 border-rose-500/20 bg-rose-500/5",

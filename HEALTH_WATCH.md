@@ -1,4 +1,4 @@
-# Health Watch Module — CityPulse
+# Health Watch Module — Belagavi CityPulse
 
 > Ward-level environmental risk signal for municipal planning.
 > **Not a medical diagnostic tool.** Does not diagnose individuals or detect disease in specific people.
@@ -8,7 +8,7 @@
 ## What it does
 
 Public Health Early-Warning (`/health-watch`) correlates existing infrastructure and environment
-data into a transparent, explainable risk score per Bengaluru ward. A city official can:
+data into a transparent, explainable risk score per Belagavi ward. A city official can:
 
 - See all 20 wards coloured by risk on a live map (green → amber → red)
 - Read a city-wide horizontal bar chart for an at-a-glance ranking of all wards
@@ -138,7 +138,7 @@ This calls all 20 ward detail endpoints with concurrency=3, printing progress:
 
 ```
 ============================================================
-  CityPulse — Health Watch cache warm-up
+  Belagavi CityPulse — Health Watch cache warm-up
   2026-07-28 21:00:00  |  concurrency=3
 ============================================================
   Backend: http://localhost:8000 ✓

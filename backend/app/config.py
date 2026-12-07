@@ -4,7 +4,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 class Settings(BaseSettings):
-    database_url: str = "sqlite:///./dystopiacty.db"
+    database_url: str = "sqlite:///./belagavi_citypulse.db"
     gemma_model_id: str = "gemma-4-26b-a4b-it"  # Matches GEMMA_MODEL_ID in .env
     google_api_key: str = ""
     # Generic OpenAI-compatible provider (HuggingFace, OpenRouter, Groq, Together, etc.)
@@ -15,7 +15,20 @@ class Settings(BaseSettings):
     openweather_api_key: str = ""
     tomtom_api_key: str = ""
     nominatim_email: str = ""
-    demo_city_name: str = "Bengaluru"
+    # --- City identity (Belagavi, Karnataka) ---
+    city_name: str = "Belagavi"
+    city_alias: str = "Belgaum"
+    city_center_lat: float = 15.8573   # Nominatim place node, verified 2026-12
+    city_center_lng: float = 74.5069
+    city_zoom: int = 12
+    # "min_lng,min_lat,max_lng,max_lat" — leave empty to derive from center
+    city_bounds: str = ""
+    city_timezone: str = "Asia/Kolkata"
+    water_authority: str = "Belagavi City Corporation / KUWS&DB / L&T"
+    bus_operator: str = "NWKRTC"
+    traffic_police: str = "Belagavi City Traffic Police (North/South)"
+    city_seasonal_norm_c: float = 28.0  # Belagavi mean-temperature baseline estimate
+    demo_city_name: str = "Belagavi"
     http_ssl_verify: bool = True
 
     class Config:

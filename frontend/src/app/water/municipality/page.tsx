@@ -100,6 +100,7 @@ export default function MunicipalityDashboardPage() {
   >([]);
   const [showPlannedMaintenance, setShowPlannedMaintenance] = useState(false);
   const [overrideLoadingId, setOverrideLoadingId] = useState<number | null>(null);
+  const [tankerData, setTankerData] = useState<Awaited<ReturnType<typeof api.water.tankerDispatch>> | null>(null);
 
   // -------------------------------------------------------------------------
   // Auth Check (Route Guard)
@@ -192,14 +193,24 @@ export default function MunicipalityDashboardPage() {
     }
   }, []);
 
+  const fetchTankerDispatch = useCallback(async () => {
+    try {
+      const data = await api.water.tankerDispatch(8);
+      setTankerData(data);
+    } catch {
+      setTankerData(null);
+    }
+  }, []);
+
   useEffect(() => {
     if (!authLoading) {
       fetchIssues();
       fetchAnnouncements();
       fetchTodaySchedule();
       fetchFairnessWarnings();
+      fetchTankerDispatch();
     }
-  }, [authLoading, fetchIssues, fetchAnnouncements, fetchTodaySchedule, fetchFairnessWarnings]);
+  }, [authLoading, fetchIssues, fetchAnnouncements, fetchTodaySchedule, fetchFairnessWarnings, fetchTankerDispatch]);
 
   // -------------------------------------------------------------------------
   // Send Announcement Handler
@@ -303,7 +314,7 @@ export default function MunicipalityDashboardPage() {
   };
 
   const normalizeWardName = (name: string) =>
-    name.replace(/shivajinagar/i, "Shivaji Nagar").replace(/malleswaram/i, "Malleshwaram");
+    name.replace(/shivajinagar/i, "Shivaji Nagar").replace(/malleswaram/i, "Shahapur");
 
   const handleRegenerateSchedule = async () => {
     setScheduleLoading(true);
@@ -485,7 +496,7 @@ export default function MunicipalityDashboardPage() {
             <div className="flex items-center gap-2">
               <h1 className="text-2xl font-bold">Municipality Operations</h1>
               <span className="text-xs bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 px-2.5 py-0.5 rounded-full font-medium">
-                BWSSB Staff
+                KUWS&DB Staff
               </span>
             </div>
             <p className="text-slate-400 text-sm mt-1">
@@ -580,6 +591,7 @@ export default function MunicipalityDashboardPage() {
               <thead>
                 <tr className="text-xs text-slate-500 uppercase tracking-wide border-b border-border">
                   <th className="pb-3 font-medium">Ward</th>
+                  <th className="pb-3 font-medium">Supply Mode</th>
                   <th className="pb-3 font-medium">Supply Today?</th>
                   <th className="pb-3 font-medium">Reason</th>
                   <th className="pb-3 font-medium">Allocation</th>
@@ -591,6 +603,22 @@ export default function MunicipalityDashboardPage() {
                 {todaySchedule.map((row) => (
                   <tr key={row.ward_id} className="hover:bg-white/[0.02] align-top">
                     <td className="py-3 font-medium text-slate-200">{row.ward_name}</td>
+                    <td className="py-3">
+                      {row.supply_mode && (
+                        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${
+                          row.supply_mode === "24x7"
+                            ? "bg-sky-500/15 text-sky-300 border-sky-500/30"
+                            : "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                        }`}>
+                          {row.supply_mode === "24x7" ? "24x7" : "INTERMITTENT"}
+                        </span>
+                      )}
+                      {row.simulated && (
+                        <span className="ml-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-500/15 text-slate-300 border border-slate-500/30">
+                          SIM
+                        </span>
+                      )}
+                    </td>
                     <td className="py-3 text-slate-300">
                       <SupplyStatusBadge row={row} />
                     </td>
@@ -626,7 +654,7 @@ export default function MunicipalityDashboardPage() {
                 ))}
                 {todaySchedule.length === 0 && !scheduleLoading && (
                   <tr>
-                    <td colSpan={6} className="py-6 text-center text-slate-500 text-sm">
+                    <td colSpan={7} className="py-6 text-center text-slate-500 text-sm">
                       No schedule loaded. Click &quot;Regenerate Today&apos;s Schedule&quot; above.
                     </td>
                   </tr>
@@ -676,6 +704,63 @@ export default function MunicipalityDashboardPage() {
             )}
           </div>
         </div>
+
+        {/* Tanker Dispatch Suggestions — intermittent wards in outage */}
+        {tankerData && tankerData.suggestions.length > 0 && (
+          <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-5 space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="font-semibold text-lg flex items-center gap-2 text-amber-200">
+                <Droplets className="w-5 h-5 text-amber-400" />
+                Tanker Dispatch Suggestions
+                {tankerData.simulated && (
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-500/15 text-slate-300 border border-slate-500/30">
+                    SIMULATED
+                  </span>
+                )}
+              </h2>
+              <span className="text-xs text-slate-400">
+                {tankerData.suggestions.length} of {tankerData.total_candidates} candidates
+              </span>
+            </div>
+            <p className="text-xs text-slate-400">{tankerData.note}</p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm text-left">
+                <thead>
+                  <tr className="text-xs text-slate-500 uppercase tracking-wide border-b border-border">
+                    <th className="pb-2 font-medium">Ward</th>
+                    <th className="pb-2 font-medium">Days w/o Supply</th>
+                    <th className="pb-2 font-medium">Open Complaints</th>
+                    <th className="pb-2 font-medium">Suggested Tanker</th>
+                    <th className="pb-2 font-medium">Priority</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/50">
+                  {tankerData.suggestions.map((s) => (
+                    <tr key={s.ward_id} className="align-top">
+                      <td className="py-2 font-medium text-slate-200">{s.ward_name}</td>
+                      <td className="py-2 text-slate-300">{s.days_since_supply}</td>
+                      <td className="py-2 text-slate-300">{s.open_complaints}</td>
+                      <td className="py-2 text-slate-300 font-mono text-xs">
+                        {s.suggested_tanker_kilolitres} kL
+                      </td>
+                      <td className="py-2">
+                        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${
+                          s.priority === "critical"
+                            ? "bg-red-500/15 text-red-300 border-red-500/30"
+                            : s.priority === "high"
+                            ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                            : "bg-slate-500/15 text-slate-300 border-slate-500/30"
+                        }`}>
+                          {s.priority.toUpperCase()}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
 
         {/* ============================================================
             SECTION 2: Issue Management & Manual Creation

@@ -25,7 +25,7 @@ const modules = [
   { href: "/traffic", label: "Traffic Management", icon: TrafficCone, color: "text-yellow-400" },
   { href: "/traffic-management", label: "Command Signal", icon: Radio, color: "text-cyan-400" },
   { href: "/junction-x", label: "Junction X", icon: Crosshair, color: "text-amber-400" },
-  { href: "/dystopia", label: "Dystopia", icon: Skull, color: "text-rose-400" },
+  { href: "/dystopia", label: "Junction View", icon: Skull, color: "text-rose-400" },
   { href: "/metabolism", label: "City Metabolism", icon: Activity, color: "text-emerald-400" },
   { href: "/health-watch", label: "Health Watch", icon: HeartPulse, color: "text-rose-400" },
 ];
@@ -39,7 +39,7 @@ export default function Sidebar() {
         <div className="flex items-center gap-2">
           <Zap className="w-6 h-6 text-accent logo-icon" />
           <div>
-            <h1 className="citypulse-brand-text font-bold text-lg leading-tight">DystopiaCITY</h1>
+            <h1 className="citypulse-brand-text font-bold text-lg leading-tight">Belagavi CityPulse</h1>
             <p className="text-xs text-slate-400">Sustainable City Intelligence</p>
           </div>
         </div>

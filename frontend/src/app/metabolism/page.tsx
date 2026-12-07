@@ -20,14 +20,15 @@ import DataError from "@/components/DataError";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { TiltCard } from "@/components/TiltCard";
 import CausalChainGraph from "@/components/CausalChainGraph";
+import { CITY } from "@/lib/city";
 import clsx from "clsx";
 
 const STRESS_EVENTS = [
-  { id: "heatwave", label: "Heatwave", icon: "🌡️" },
-  { id: "festival", label: "Festival", icon: "🎉" },
+  { id: "heatwave", label: "Summer Water Stress", icon: "🌡️" },
+  { id: "festival", label: "Ganesh / Dasara", icon: "🎉" },
   { id: "pipe_burst", label: "Pipe Burst", icon: "💧" },
-  { id: "protest", label: "Protest", icon: "📢" },
-  { id: "bengaluru_flood_aug2022", label: "2022 Flood", icon: "⛈️" },
+  { id: "protest", label: "Protest / Session", icon: "📢" },
+  { id: "monsoon_nallah_flood", label: "Monsoon Nallah Flood", icon: "⛈️" },
 ];
 
 function VitalGauge({
@@ -255,8 +256,8 @@ export default function MetabolismPage() {
 
   const cascadeMarkers = stressResult?.nodes.map((n, i) => ({
     id: n.id,
-    lat: 12.97 + i * 0.015,
-    lng: 77.59 + i * 0.01,
+    lat: CITY.centerLatLng.lat + i * 0.008,
+    lng: CITY.centerLatLng.lng + i * 0.008,
     popup: `<strong>${n.label}</strong><br/>${n.description}`,
     color: n.status === "stressed" ? "#ef4444" : "#10b981",
   })) || [];
@@ -577,7 +578,7 @@ export default function MetabolismPage() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className="text-lg">📜</span>
-                      <h4 className="font-semibold text-slate-200 text-sm">Grounding: Bengaluru Historical Event</h4>
+                      <h4 className="font-semibold text-slate-200 text-sm">Grounding: Belagavi Event Pattern</h4>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer select-none">
                       <input
@@ -597,14 +598,21 @@ export default function MetabolismPage() {
                       <div className="border-t border-slate-800/80 pt-2 mt-1 space-y-1.5">
                         <p className="font-bold text-emerald-400 uppercase tracking-wide">Model Comparison</p>
                         <p className="text-slate-300 leading-relaxed italic">&quot;{stressResult.historical_validation.model_comparison}&quot;</p>
-                        <a
-                          href={stressResult.historical_validation.source_url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-accent hover:underline inline-flex items-center gap-1 font-semibold"
-                        >
-                          Official Report Source Link ↗
-                        </a>
+                        {stressResult.historical_validation.simulated && (
+                          <span className="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                            SIMULATED PATTERN
+                          </span>
+                        )}
+                        {stressResult.historical_validation.source_url && (
+                          <a
+                            href={stressResult.historical_validation.source_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-accent hover:underline inline-flex items-center gap-1 font-semibold"
+                          >
+                            Official Report Source Link ↗
+                          </a>
+                        )}
                       </div>
                     </div>
                   )}

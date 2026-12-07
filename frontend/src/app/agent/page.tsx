@@ -166,7 +166,7 @@ export default function AgentPage() {
     {
       role: "assistant",
       content:
-        "I'm the Civic Agent. I only answer from real tool calls against DystopiaCITY data — Health Watch, Water, Traffic, Metabolism, Trust Score, Risk Zones, and civic knowledge search. Ask a concrete question about a ward or area.",
+        "I'm the Civic Agent. I only answer from real tool calls against Belagavi CityPulse data — Health Watch, Water, Traffic, Metabolism, Trust Score, Risk Zones, and civic knowledge search. Ask a concrete question about a ward or area.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -270,7 +270,7 @@ export default function AgentPage() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && send()}
-            placeholder="e.g. What's the health risk in Koramangala?"
+            placeholder="e.g. What's the health risk in Tilakwadi?"
             className="flex-1 rounded-lg border border-border bg-black/30 px-4 py-3 text-sm outline-none focus:border-accent"
             disabled={loading}
           />

@@ -12,8 +12,8 @@ import { TiltCard } from "@/components/TiltCard";
 export default function TrustScorePage() {
   const [routes, setRoutes] = useState<BusRoute[]>([]);
   const [slot, setSlot] = useState("8AM");
-  const [origin, setOrigin] = useState("Hebbal");
-  const [dest, setDest] = useState("Jayanagar");
+  const [origin, setOrigin] = useState("Hanuman Nagar");
+  const [dest, setDest] = useState("Maratha Colony");
   const [recommendation, setRecommendation] = useState<RouteRecommendation | null>(null);
 
   const load = async () => {

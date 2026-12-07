@@ -79,8 +79,7 @@ async def get_weather(lat: float, lng: float) -> dict[str, Any]:
     return payload
 
 
-async def get_city_locations(city_name: str | None = None) -> dict[str, Any]:
-    city = city_name or settings.demo_city_name
+async def _overpass_city_payload(city: str) -> dict[str, Any] | None:
     query = f"""
     [out:json][timeout:30];
     area["name"="{city}"]["boundary"="administrative"]->.searchArea;
@@ -97,7 +96,7 @@ async def get_city_locations(city_name: str | None = None) -> dict[str, Any]:
             resp.raise_for_status()
             raw = resp.json()
     except Exception:
-        return get_locations_payload(city)
+        return None
 
     wards = []
     roads = []
@@ -114,7 +113,7 @@ async def get_city_locations(city_name: str | None = None) -> dict[str, Any]:
             roads.append({"name": name, "coordinates": coords})
 
     if not wards and not roads:
-        return get_locations_payload(city)
+        return None
 
     return {
         "city": city,
@@ -122,6 +121,23 @@ async def get_city_locations(city_name: str | None = None) -> dict[str, Any]:
         "roads": roads,
         **source_badge(DataTier.LIVE, "OpenStreetMap Overpass"),
     }
+
+
+async def get_city_locations(city_name: str | None = None) -> dict[str, Any]:
+    city = city_name or settings.demo_city_name
+    # Try the canonical name first, then the alias (e.g. "Belagavi" -> "Belgaum")
+    # because OSM tagging is inconsistent between the two spellings.
+    names_to_try = [city]
+    alias = settings.city_alias
+    if alias and alias.lower() != city.lower():
+        names_to_try.append(alias)
+
+    for name in names_to_try:
+        payload = await _overpass_city_payload(name)
+        if payload is not None:
+            return payload
+
+    return get_locations_payload(city)
 
 
 async def get_live_traffic(lat: float, lng: float) -> dict[str, Any]:
@@ -139,9 +155,27 @@ async def get_live_traffic(lat: float, lng: float) -> dict[str, Any]:
         resp.raise_for_status()
         data = resp.json().get("flowSegmentData", {})
 
+    if not data:
+        return {
+            "lat": lat,
+            "lng": lng,
+            "congestion_pct": None,
+            **source_badge(DataTier.ESTIMATED, "TomTom returned no flow segment at this location — limited live coverage"),
+        }
+
     current_speed = data.get("currentSpeed")
     free_flow = data.get("freeFlowSpeed") or 1
     congestion = 100 - min(100, (current_speed / free_flow) * 100) if current_speed is not None else None
+
+    if congestion is None:
+        return {
+            "lat": lat,
+            "lng": lng,
+            "current_speed_kmh": current_speed,
+            "free_flow_speed_kmh": free_flow,
+            "congestion_pct": None,
+            **source_badge(DataTier.ESTIMATED, "TomTom segment has no usable speed — limited live coverage"),
+        }
 
     return {
         "lat": lat,

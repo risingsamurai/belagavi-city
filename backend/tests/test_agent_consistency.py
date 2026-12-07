@@ -63,7 +63,7 @@ def db():
 
 
 def first_ward_named(db, name: str) -> Ward:
-    w = db.query(Ward).filter(Ward.name.ilike(name)).first()
+    w = db.query(Ward).filter(Ward.name.ilike(f"%{name}%")).first()
     assert w is not None, f"Ward '{name}' not found in DB — seed data may be missing"
     return w
 
@@ -80,11 +80,11 @@ class TestHealthWatchConsistency:
     """
 
     def test_risk_score_matches_direct_service(self, db):
-        ward = first_ward_named(db, "Koramangala")
+        ward = first_ward_named(db, "Hanuman Nagar")
         met_state = run(health_watch.get_metabolism_stress())
 
         direct = run(health_watch.compute_ward_health(ward, met_state))
-        tool   = run(agent_tools.get_ward_health_risk(db, "Koramangala"))
+        tool   = run(agent_tools.get_ward_health_risk(db, "Hanuman Nagar"))
 
         assert tool["ok"] is True, f"Tool returned error: {tool}"
         assert tool["risk_score"] == direct["risk_score"], (
@@ -92,22 +92,22 @@ class TestHealthWatchConsistency:
         )
 
     def test_trend_matches_direct_service(self, db):
-        ward = first_ward_named(db, "Koramangala")
+        ward = first_ward_named(db, "Hanuman Nagar")
         met_state = run(health_watch.get_metabolism_stress())
 
         direct = run(health_watch.compute_ward_health(ward, met_state))
-        tool   = run(agent_tools.get_ward_health_risk(db, "Koramangala"))
+        tool   = run(agent_tools.get_ward_health_risk(db, "Hanuman Nagar"))
 
         assert tool["trend"] == direct["trend"], (
             f"trend mismatch: tool={tool['trend']} direct={direct['trend']}"
         )
 
     def test_stagnant_reports_match(self, db):
-        ward = first_ward_named(db, "Koramangala")
+        ward = first_ward_named(db, "Hanuman Nagar")
         met_state = run(health_watch.get_metabolism_stress())
 
         direct = run(health_watch.compute_ward_health(ward, met_state))
-        tool   = run(agent_tools.get_ward_health_risk(db, "Koramangala"))
+        tool   = run(agent_tools.get_ward_health_risk(db, "Hanuman Nagar"))
 
         direct_stagnant = direct["features"]["stagnant_reports_7d"]
         tool_stagnant   = (tool.get("features") or {}).get("stagnant_reports_7d")
@@ -123,7 +123,7 @@ class TestHealthWatchConsistency:
     def test_tool_exposes_features_and_scoring(self, db):
         """Regression: tool must expose 'features' and 'scoring' dicts so the agent
         can cite specific numbers rather than just a bare risk score."""
-        tool = run(agent_tools.get_ward_health_risk(db, "Bellandur"))
+        tool = run(agent_tools.get_ward_health_risk(db, "Vadgaon"))
         assert tool.get("features") is not None, "tool missing 'features' dict"
         assert tool.get("scoring") is not None, "tool missing 'scoring' dict"
         assert "stagnant_reports_7d" in tool["features"]
@@ -132,13 +132,13 @@ class TestHealthWatchConsistency:
     def test_two_different_wards_return_different_scores(self, db):
         """Regression for the stale-cache / shared-variable class of bug:
         two different wards must return different data objects."""
-        tool_kora    = run(agent_tools.get_ward_health_risk(db, "Koramangala"))
-        tool_bella   = run(agent_tools.get_ward_health_risk(db, "Bellandur"))
-        assert tool_kora["ward_id"] != tool_bella["ward_id"], (
+        tool_kora    = run(agent_tools.get_ward_health_risk(db, "Hanuman Nagar"))
+        tool_vad   = run(agent_tools.get_ward_health_risk(db, "Vadgaon"))
+        assert tool_kora["ward_id"] != tool_vad["ward_id"], (
             "Two different wards returned the same ward_id — possible cache key collision"
         )
         # Risk scores may legitimately be equal, but ward IDs must differ
-        assert tool_kora["ward_name"] != tool_bella["ward_name"]
+        assert tool_kora["ward_name"] != tool_vad["ward_name"]
 
 
 # ---------------------------------------------------------------------------
@@ -152,7 +152,7 @@ class TestTrafficConsistency:
     """
 
     def test_signal_congestion_matches_direct_feed(self, db):
-        area = "Trinity Circle"
+        area = "Chennamma Circle"
         direct_feed     = traffic.get_traffic_feed(db)
         direct_matches  = [s for s in direct_feed if area.lower() in (s.get("name") or "").lower()]
         tool_result     = run(agent_tools.get_traffic_status(db, area))
@@ -193,7 +193,7 @@ class TestRiskZoneConsistency:
     """
 
     def test_segment_count_matches_direct_service(self, db):
-        area = "MG Road"
+        area = "College Road"
         direct_segs   = risk_zones.get_risk_segments(db)
         direct_match  = [s for s in direct_segs if area.lower() in (s.get("name") or "").lower()]
         tool_result   = run(agent_tools.check_risk_zone(db, area))
@@ -206,7 +206,7 @@ class TestRiskZoneConsistency:
         )
 
     def test_top_risk_score_matches_direct_service(self, db):
-        area = "MG Road"
+        area = "College Road"
         direct_segs  = risk_zones.get_risk_segments(db)
         direct_match = [s for s in direct_segs if area.lower() in (s.get("name") or "").lower()]
         tool_result  = run(agent_tools.check_risk_zone(db, area))
@@ -238,8 +238,12 @@ class TestComplaintDataPath:
     def test_filed_complaint_appears_in_get_complaints(self, db):
         from app.services import water as water_svc
 
+        ward = agent_tools.resolve_ward(db, "Shivaji Nagar")
+        assert ward is not None, "Shivaji Nagar ward not seeded"
+        ward_id = ward.id
+
         # Count before
-        before = water_svc.get_complaints(db, ward_id=1)
+        before = water_svc.get_complaints(db, ward_id=ward_id)
         count_before = len(before)
 
         # File via agent tool
@@ -254,7 +258,7 @@ class TestComplaintDataPath:
         assert new_id is not None, "filed complaint has no id"
 
         # The same record must appear in get_complaints (the municipality endpoint's query)
-        after = water_svc.get_complaints(db, ward_id=1)
+        after = water_svc.get_complaints(db, ward_id=ward_id)
         count_after = len(after)
         assert count_after == count_before + 1, (
             f"Complaint count did not increase: before={count_before} after={count_after}"
@@ -270,19 +274,21 @@ class TestComplaintDataPath:
     def test_complaint_has_correct_ward_id(self, db):
         result = run(agent_tools.file_complaint(
             db,
-            ward_name="Koramangala",
+            ward_name="Hanuman Nagar",
             category="no-supply",
             description="Agent consistency test — ward_id check",
         ))
         assert result["ok"] is True
         complaint = result.get("complaint") or {}
-        assert complaint.get("ward_id") == 2, (
-            f"Expected ward_id=2 (Koramangala), got {complaint.get('ward_id')}"
+        expected = agent_tools.resolve_ward(db, "Hanuman Nagar")
+        assert expected is not None
+        assert complaint.get("ward_id") == expected.id, (
+            f"Expected ward_id={expected.id} (Hanuman Nagar), got {complaint.get('ward_id')}"
         )
 
     def test_invalid_category_returns_ok_false(self, db):
         result = run(agent_tools.file_complaint(
-            db, "Koramangala", "invalid-xyz", "desc"
+            db, "Hanuman Nagar", "invalid-xyz", "desc"
         ))
         assert result["ok"] is False
         assert result["error"] == "invalid_category"

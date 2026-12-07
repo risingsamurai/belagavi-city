@@ -1,13 +1,14 @@
 import type { WeatherReading } from "./types";
 import { getCached, setCache } from "./cache";
+import { CITY } from "@/lib/city";
 
-const BENGALURU = { lat: 12.9716, lng: 77.5946 };
-const CACHE_KEY = "weather-bengaluru";
+const CITY_CENTER = CITY.centerLatLng;
+const CACHE_KEY = `weather-${CITY.name.toLowerCase()}`;
 const TTL_MS = 10 * 60 * 1000;
 
 const FALLBACK: WeatherReading = {
-  lat: BENGALURU.lat,
-  lng: BENGALURU.lng,
+  lat: CITY_CENTER.lat,
+  lng: CITY_CENTER.lng,
   temperatureC: 28,
   humidityPct: 65,
   rainProbabilityPct: 20,
@@ -21,8 +22,8 @@ const FALLBACK: WeatherReading = {
 };
 
 export async function fetchWeather(
-  lat = BENGALURU.lat,
-  lng = BENGALURU.lng,
+  lat = CITY_CENTER.lat,
+  lng = CITY_CENTER.lng,
 ): Promise<WeatherReading> {
   const key = `${CACHE_KEY}-${lat.toFixed(2)}-${lng.toFixed(2)}`;
 

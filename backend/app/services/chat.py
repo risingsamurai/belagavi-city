@@ -1,3 +1,4 @@
+from app.config import settings
 from app.services.gemma import gemma
 from app.services.metabolism import get_vital_signs
 from app.services.traffic import get_traffic_feed
@@ -7,7 +8,9 @@ from app.services.water import get_today_schedule, get_wards
 async def chat(message: str, module: str, db) -> dict:
     context = await _build_context(module, db)
     system = (
-        f"You are DystopiaCITY, a municipal intelligence assistant for the {module} module. "
+        f"You are 'Ask Belagavi', the municipal intelligence assistant for "
+        f"{settings.city_name}, Karnataka, {settings.water_authority.split('/')[0].strip()} "
+        f"({settings.bus_operator} buses, {settings.traffic_police}). "
         f"Answer questions using the provided live data. Be concise and helpful.\n\n"
         f"Current data context:\n{context}"
     )

@@ -1,12 +1,15 @@
-# DystopiaCITY
+# Belagavi CityPulse
 
-Unified intelligence platform for sustainable cities — water distribution, traffic management, and cross-system city metabolism. All AI reasoning powered by **Google Gemma 4** (`google/gemma-4-12B-it`),tomtom maps.
+Civic intelligence platform for **Belagavi, Karnataka** — water supply
+intelligence (hero module), traffic management, risk zones, and cross-system
+city metabolism. All AI reasoning powered by **Google Gemma 4** with a
+rule-based offline fallback.
 
 ## Architecture
 
 ```
-nexu/
-├── backend/          FastAPI + PostgreSQL + Gemma 4
+belagavi-city/
+├── backend/          FastAPI + SQLite/PostgreSQL + Gemma 4
 ├── frontend/         Next.js + Mapbox GL + Recharts
 └── docker-compose.yml
 ```
@@ -15,20 +18,20 @@ nexu/
 
 | Module | Route | Description |
 |--------|-------|-------------|
-| Water Distribution | `/water` | AI scheduling, leakage detection, demand forecasting |
-| Trust Score | `/trust-score` | Bus route reliability scoring |
-| Risk Zones | `/risk-zones` | Driver behavior accident prediction |
+| Water Distribution | `/water` | KUWS&DB/BCC scheduling, 24x7 vs intermittent supply modes, tanker dispatch suggestions, leakage detection, demand forecasting |
+| Trust Score | `/trust-score` | NWKRTC bus route reliability scoring |
+| Risk Zones | `/risk-zones` | Driver behavior accident prediction + reported Belagavi black spots |
 | Traffic Mood | `/traffic-mood` | Event-based congestion prediction + car simulation |
-| Traffic Management | `/traffic` | Signal timing, ambulance green corridor |
-| City Metabolism | `/metabolism` | Cross-system cascade + stress testing |
+| Traffic Management | `/traffic` | Signal timing, ambulance green corridor, junction grid |
+| City Metabolism | `/metabolism` | Cross-system cascade + Belagavi stress tests (monsoon nallah flood, summer water stress, Ganesh/Dasara) |
 
 ## Quick Start
 
 ### Prerequisites
 
-- Docker & Docker Compose
 - Node.js 18+
-- Mapbox access token ([mapbox.com](https://mapbox.com))
+- Python 3.12+
+- Mapbox access token
 - (Optional) Google API key for live Gemma 4, or Ollama with `gemma4:12b-it`
 
 ### 1. Start Backend
@@ -39,19 +42,17 @@ python3 -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-# Copy env (optional — SQLite works out of the box)
 cp .env.example .env
 
 uvicorn app.main:app --reload --port 4010
 ```
 
-> **Note on Ports**: This project runs on port **3010** (frontend) and **4010** (backend) by default to avoid conflicts with other local projects. Override via `package.json` scripts or environment variables if needed.
-
-The backend uses **SQLite by default** (no Docker required). For PostgreSQL, use Docker:
+The backend uses **SQLite by default** (`belagavi_citypulse.db`). For
+PostgreSQL, use Docker:
 
 ```bash
 docker compose up -d db
-# Set DATABASE_URL=postgresql+psycopg://dystopiacty:dystopiacty@localhost:5432/dystopiacty in backend/.env
+# Set DATABASE_URL=postgresql+psycopg://... in backend/.env
 ```
 
 ### 2. Start Frontend
@@ -59,12 +60,11 @@ docker compose up -d db
 ```bash
 cd frontend
 cp .env.example .env.local
-
 npm install
 npm run dev
 ```
 
-will be hosted soon 
+Frontend runs on port **3010**, backend on **4010**.
 
 ### AI Configuration
 
@@ -74,48 +74,76 @@ Gemma 4 integration supports three modes (tried in order):
 2. **Ollama local** — run `ollama pull gemma4:12b-it` and set `OLLAMA_BASE_URL`
 3. **Rule-based fallback** — works offline for demos without any API key
 
-Model ID: `google/gemma-4-12B-it` (configurable via `GEMMA_MODEL_ID`)
+### Data Provider Keys
 
-### Realistic Data Layer Configuration
-
-Add these to `backend/.env` to enable live/grounded data providers:
+Add to `backend/.env` / `frontend/.env.local`:
 
 - `OPENWEATHER_API_KEY` — live weather by ward lat/lng
-- `TOMTOM_API_KEY` — live road congestion baseline
-- `NOMINATIM_EMAIL` — optional contact field for OSM data fetches
-- `DEMO_CITY_NAME` — city name for Overpass boundary/road pulls (`Bengaluru` default)
+- `TOMTOM_API_KEY` — live road congestion (coverage in Belagavi is sparse;
+  the app falls back to a labeled "limited live data" baseline)
+- `NOMINATIM_EMAIL` — contact field for compliant OSM geocoding
+- `JINA_API_KEY` — water-news scraping (frontend)
+- `DATA_GOV_IN_API_KEY` — reservoir levels (frontend)
+
+## City configuration
+
+Central config lives in `backend/app/config.py` (settings) and
+`frontend/src/lib/city.ts`. City: **Belagavi** (alias **Belgaum**),
+center `15.8573, 74.5069` (Nominatim-verified), timezone `Asia/Kolkata`.
+Authorities: BCC / KUWS&DB / L&T (water), NWKRTC (buses), Belagavi City
+Traffic Police North/South.
+
+`DEMO_CITY_NAME=Belagavi` is tried first for Overpass, then `CITY_ALIAS=Belgaum`.
+
+## Real vs Simulated data
+
+| Data | Status | Source |
+|------|--------|--------|
+| City center, locality coordinates | Real | Nominatim / Photon (OSM), cached in `backend/app/data/geocode_cache.json` |
+| BCC ward count (58) | Real | Public record |
+| Ward ↔ locality mapping | **Simulated/approximate** | Spatial grouping only — official BCC map unavailable; every ward marked `approximate: true` |
+| Ward populations | **Simulated** | ~600k estimate distributed across wards; no official ward-level data |
+| Water supply modes | Partially real | 24x7 confirmed only for Rani Channamma Nagar & Kanabargi; other assignments marked `simulated` |
+| Twice-weekly intermittent supply | Reported | KUWS&DB/BCC news reporting |
+| Black spots (College Road, Gogte Circle, ABV Marg, Bemco Cross, Khadarawadi Cross, Third Gate ROB) | Reported | 2019 South Traffic Police study + reports |
+| Junction anchors | Real (OSM) | Geocoded via Nominatim; unresolved anchors omitted |
+| Bus routes | **Simulated** | NWKRTC route table unavailable; routes pair real localities, labeled simulated |
+| Traffic signals / junction grid | Simulated | Behavior model, no live feeds in Belagavi |
+| Live cameras | **Stand-in** | Public Caltrans I-10 feeds (California) used only to demo the vision pipeline; labeled "STAND-IN FEED" |
+| TomTom congestion | Conditional | Real API; Belagavi coverage sparse → labeled "limited live data" fallback |
+| Weather / AQI / reservoir levels | Real or cached | Open-Meteo / OpenWeatherMap / data.gov.in-CWC |
+| Metabolism stress events | Simulated | Belagavi-realistic scenarios (nallah flood, summer shortage, Ganesh/Dasara) |
+| Complaint/schedule baselines | Simulated | Plausible synthetic values, labeled in UI |
 
 ## API Endpoints
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/api/water/wards` | GET | List all wards |
-| `/api/water/schedule` | GET | Today's AI schedule |
-| `/api/water/schedule/generate` | POST | Regenerate with Gemma 4 |
+| `/api/water/wards` | GET | List all wards (with `supply_mode`) |
+| `/api/water/schedule` | GET | Today's supply schedule |
+| `/api/water/schedule/generate` | POST | Regenerate schedule |
+| `/api/water/tanker-dispatch` | GET | Tanker suggestions for intermittent wards in outage |
 | `/api/water/leakage/detect` | POST | Image leakage detection |
+| `/api/water/ai/ask` | POST | Citizen water Q&A |
 | `/api/trust-score/routes` | GET | Bus route trust scores |
-| `/api/risk-zones/timeline` | GET | Risk evolution timeline |
-| `/api/traffic-mood/predict` | GET | Event-based surge predictions |
-| `/api/traffic/ambulance-corridor` | POST | Green corridor simulation |
+| `/api/risk-zones/black-spots` | GET | Reported accident-prone anchors |
 | `/api/metabolism/stress-test/{event}` | POST | Cross-system cascade |
-| `/api/integrations/weather?lat=&lng=` | GET | OpenWeatherMap live weather (15-minute cache) |
-| `/api/integrations/locations?city=` | GET | OSM ward/road geometry for canonical location set |
-| `/api/integrations/traffic?lat=&lng=` | GET | TomTom live congestion snapshot |
-| `/api/risk-zones/black-spots` | GET | Reported accident-prone junction anchors |
-| `/api/chat/` | POST | Global Gemma 4 chat |
+| `/api/integrations/locations?city=` | GET | OSM ward/road geometry |
+| `/api/integrations/traffic?lat=&lng=` | GET | TomTom congestion snapshot |
+| `/api/chat/` | POST | "Ask Belagavi" chat |
 
 ## Tech Stack
 
-- **Frontend:** Next.js 15, React, TypeScript, Tailwind CSS, Mapbox GL JS, Recharts
-- **Backend:** FastAPI, SQLAlchemy, PostgreSQL + PostGIS
-- **AI:** Google Gemma 4 (multimodal), XGBoost/scikit-learn for numeric predictions
-- **Simulation:** Animated map markers (CSS/SVG, no physics engine)
+- **Frontend:** Next.js, React, TypeScript, Tailwind CSS, Mapbox GL JS, Recharts
+- **Backend:** FastAPI, SQLAlchemy, SQLite/PostgreSQL
+- **AI:** Google Gemma 4 (multimodal), rule-based offline fallbacks
+- **Geodata:** OpenStreetMap via Nominatim / Photon / Overpass (cached)
 
 ## Demo Tips
 
-1. Start with **Water** module — click "Regenerate Schedule" to see Gemma 4 reasoning per ward
-2. **Traffic Mood** — click "Trigger" on an event to watch cars build up on the map
-3. **Traffic** — click "Ambulance Green Corridor" for cascading green signals
-4. **Risk Zones** — hit "Play Timeline" to watch risk zones evolve over 5 weeks
-5. **City Metabolism** — trigger a "Heatwave" stress test for the cascade animation
-6. Use **Ask DystopiaCITY** chat (bottom-right) on any page for natural-language Q&A
+1. **Water** — open `/water`, check the 24x7 vs intermittent badges per ward,
+   then hit `/api/water/tanker-dispatch` or the municipality view for tanker suggestions
+2. **Traffic Mood** — trigger an event to watch congestion propagate
+3. **Risk Zones** — play the timeline; reported black spots are the sourced Belagavi anchors
+4. **Metabolism** — run "Monsoon Nallah Flood" or "Summer Water Stress"
+5. **Ask Belagavi** — bottom-right chat on any page

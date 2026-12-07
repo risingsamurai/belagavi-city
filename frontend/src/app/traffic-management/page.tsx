@@ -134,7 +134,7 @@ function LiveCameraCard({ feed, showExplanation }: { feed: RoadCameraFeed; showE
             )}
           </div>
           <p className="text-sm text-slate-400 mt-1">
-            Live feed: {data?.camera_source ?? "Caltrans District 8, California"}
+            Live feed: {data?.camera_source ?? "Stand-in feed (California DOT)"}
           </p>
         </div>
         {data?.status && (
@@ -157,7 +157,7 @@ function LiveCameraCard({ feed, showExplanation }: { feed: RoadCameraFeed; showE
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`${API_BASE}${data.annotated_image_url}?t=${encodeURIComponent(String(cacheBust))}`}
-                    alt={`Live Caltrans camera — ${feed.road}`}
+                    alt={`Stand-in camera feed — ${feed.road}`}
                     className="h-full w-full object-contain"
                     onLoad={(e) => {
                       const img = e.currentTarget;
@@ -255,7 +255,7 @@ function LiveCameraStack() {
         <LiveCameraCard key={id} feed={feeds[id]} showExplanation={true} />
       ))}
       <p className="text-xs text-slate-500 text-center">
-        Six Caltrans D8 I-10 cameras · shared {pollIntervalMs / 1000}s poll
+        Six stand-in Caltrans I-10 cameras (California) · shared {pollIntervalMs / 1000}s poll
         {" · "}
         <button type="button" onClick={refresh} className="text-cyan-400 hover:underline">
           Refresh now
@@ -284,7 +284,7 @@ function JunctionGridSection() {
       <div className="flex items-center gap-2">
         <TrafficCone className="w-5 h-5 text-yellow-400" />
         <div>
-          <h2 className="text-lg font-semibold">9-Junction Grid (Bengaluru)</h2>
+          <h2 className="text-lg font-semibold">9-Junction Grid (Belagavi)</h2>
           <p className="text-sm text-slate-400">
             Static-image detection — neighbor red-light extension on congestion
           </p>
@@ -332,7 +332,7 @@ export default function TrafficManagementPage() {
             <h1 className="text-2xl font-bold">Command Signal</h1>
           </div>
           <p className="text-slate-400 mt-1">
-            Vision-driven traffic signal intelligence — four live Caltrans cameras plus Bengaluru junction grid
+            Vision-driven traffic signal intelligence — stand-in Caltrans cameras plus Belagavi junction grid
           </p>
         </div>
 

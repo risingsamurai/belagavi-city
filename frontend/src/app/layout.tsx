@@ -24,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DystopiaCITY — Sustainable City Intelligence",
+  title: "Belagavi CityPulse — Sustainable City Intelligence",
   description: "Unified AI platform for water distribution, traffic management, and city metabolism",
 };
 

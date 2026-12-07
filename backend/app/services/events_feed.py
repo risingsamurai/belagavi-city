@@ -6,14 +6,17 @@ from typing import Any
 
 import httpx
 
+from app.config import settings
 from app.services.data_sources import DataTier, source_badge
 
+# TOI files Belagavi news under its Hubballi city feed (no dedicated
+# Belagavi feed exists). Items are filtered to Belagavi-relevant stories.
 EVENT_FEEDS = [
-    "https://www.bengaluruonline.in/events/feed/",
-    "https://timesofindia.indiatimes.com/rssfeeds/2950623.cms",
+    "https://timesofindia.indiatimes.com/rssfeeds/3942695.cms",
 ]
 
 EVENT_KEYWORDS = ("match", "concert", "festival", "marathon", "protest", "roadwork", "exhibition", "fair")
+CITY_KEYWORDS = ("belagavi", "belgaum")
 
 
 def _parse_rss_items(xml_text: str, limit: int = 8) -> list[dict[str, Any]]:
@@ -31,12 +34,15 @@ def _parse_rss_items(xml_text: str, limit: int = 8) -> list[dict[str, Any]]:
         haystack = f"{title} {description}".lower()
         if not any(keyword in haystack for keyword in EVENT_KEYWORDS):
             continue
+        # Hubballi feed covers the whole region — keep only Belagavi stories
+        if not any(keyword in haystack for keyword in CITY_KEYWORDS):
+            continue
         parsed.append({
             "title": title[:180],
             "event_type": "news",
-            "location": "Bengaluru",
-            "lat": 12.9716,
-            "lng": 77.5946,
+            "location": settings.city_name,
+            "lat": settings.city_center_lat,
+            "lng": settings.city_center_lng,
             "event_time": pub_date,
             "crowd_size": 2500,
             "affected_roads": [],
@@ -53,7 +59,7 @@ async def fetch_reported_events(limit: int = 8) -> list[dict[str, Any]]:
     async with httpx.AsyncClient(timeout=12, follow_redirects=True) as client:
         for feed_url in EVENT_FEEDS:
             try:
-                response = await client.get(feed_url, headers={"User-Agent": "DystopiaCITY/1.0"})
+                response = await client.get(feed_url, headers={"User-Agent": f"{settings.city_name}-CityPulse/1.0"})
                 response.raise_for_status()
                 events.extend(_parse_rss_items(response.text, limit=limit))
             except Exception:
@@ -65,28 +71,28 @@ async def fetch_reported_events(limit: int = 8) -> list[dict[str, Any]]:
     now = datetime.now()
     return [
         {
-            "title": "Weekend market fair at Palace Grounds",
+            "title": "Ganesh festival procession — Tilakwadi",
             "event_type": "festival",
-            "location": "Palace Grounds",
-            "lat": 13.012,
-            "lng": 77.592,
+            "location": "Tilakwadi",
+            "lat": settings.city_center_lat,
+            "lng": settings.city_center_lng,
             "event_time": (now + timedelta(days=2)).isoformat(),
-            "crowd_size": 12000,
-            "affected_roads": ["Bellary Road", "Outer Ring Road"],
+            "crowd_size": 8000,
+            "affected_roads": ["Tilakwadi Main Road", "College Road"],
             "predicted_severity": "high",
             "hours_before_surge": 3.0,
             "reasoning": "Fallback reported event anchor when RSS feeds are unavailable.",
             **source_badge(DataTier.REPORTED, "Curated local event listing"),
         },
         {
-            "title": "ORR maintenance work near Marathahalli",
+            "title": "NH-48 maintenance work near Bedekollamath",
             "event_type": "roadwork",
-            "location": "Marathahalli",
-            "lat": 12.959,
-            "lng": 77.701,
+            "location": "Bedekollamath",
+            "lat": settings.city_center_lat + 0.02,
+            "lng": settings.city_center_lng - 0.03,
             "event_time": (now + timedelta(days=1)).isoformat(),
             "crowd_size": 0,
-            "affected_roads": ["Outer Ring Road", "Old Airport Road"],
+            "affected_roads": ["NH-48", "Belagavi-Khanapur Road"],
             "predicted_severity": "medium",
             "hours_before_surge": 4.0,
             "reasoning": "Reported lane closure notice for overnight maintenance.",

@@ -152,7 +152,7 @@ Flag issues clearly if detected. Keep it operational and actionable for a traffi
         <div>
           <div className="flex items-center gap-2">
             <Skull className="w-6 h-6 text-rose-400" />
-            <h1 className="text-2xl font-bold">Dystopia</h1>
+            <h1 className="text-2xl font-bold">Junction View</h1>
             {running && (
               <span className="text-[10px] uppercase tracking-wide text-rose-300 border border-rose-500/40 rounded px-1.5 py-0.5">
                 Running in background
@@ -160,7 +160,7 @@ Flag issues clearly if detected. Keep it operational and actionable for a traffi
             )}
           </div>
           <p className="text-sm text-slate-400 mt-1 max-w-2xl">
-            Two-junction camera-driven simulation — six real Caltrans D8 I-10 feeds
+            Two-junction camera-driven simulation — six stand-in Caltrans D8 I-10 feeds (California — no Belagavi cam API)
             (camera&nbsp;1–6). Junction A uses camera&nbsp;1–3; Junction B uses
             camera&nbsp;4–6, connected by a live road link. Each approach spawns traffic
             when its camera count rises; simulated fallback kicks in when a feed goes

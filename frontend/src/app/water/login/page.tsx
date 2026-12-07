@@ -128,7 +128,7 @@ function UnifiedWaterLoginForm() {
             </h1>
             <p className="text-xs text-slate-400">
               {activeTab === "municipality"
-                ? "BWSSB Zone Manager & Ops Access"
+                ? "KUWS&DB Zone Manager & Ops Access"
                 : "Water Billing & Complaint Services"}
             </p>
           </div>
@@ -145,7 +145,7 @@ function UnifiedWaterLoginForm() {
                 Username: <code className="text-accent font-semibold">admin</code>
               </p>
               <p>
-                Passcode: <code className="text-accent font-semibold">water2024</code> or <code className="text-accent font-semibold">bwssb-admin123</code>
+                Passcode: <code className="text-accent font-semibold">water2024</code> or <code className="text-accent font-semibold">kuwsdb-admin123</code>
               </p>
             </>
           ) : (
@@ -154,7 +154,7 @@ function UnifiedWaterLoginForm() {
                 Username: <code className="text-accent font-semibold">resident</code>
               </p>
               <p>
-                Passcode: <code className="text-accent font-semibold">bwssb123</code>
+                Passcode: <code className="text-accent font-semibold">kuwsdb123</code>
               </p>
             </>
           )}

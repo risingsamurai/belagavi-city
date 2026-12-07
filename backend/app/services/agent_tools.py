@@ -18,27 +18,26 @@ from app.services import health_watch, metabolism, risk_zones, traffic, traffic_
 # Historical metabolism narratives (same source text as metabolism.run_stress_test)
 _METABOLISM_HISTORY = [
     {
-        "label": "Metabolism historical record: April 2024 heatwave",
+        "label": "Metabolism historical record: Belagavi summer water stress",
         "text": (
-            "Bengaluru recorded rare temperatures breaching 38.5°C, triggering a massive water crisis "
-            "where about half of the city's 12,000+ public borewells dried up. Rapidly expanding "
-            "peripheral areas had extreme scarcity and high reliance on private water tankers. "
-            "Power grids in Karnataka experienced peak demand due to residential air conditioning loads."
+            "During peak summer, Belagavi's intermittent-supply wards face recurring "
+            "water stress as Hidkal-fed demand rises and twice-weekly supply "
+            "schedules tighten. Peripheral wards see heavy reliance on private "
+            "water tankers. Modeled pattern, not a single dated event."
         ),
     },
     {
-        "label": "Metabolism historical record: Aug 2022 flood",
+        "label": "Metabolism historical record: Belagavi monsoon nallah flooding",
         "text": (
-            "Continuous torrential rains, representing the 3rd heaviest daily rainfall recorded in city "
-            "history, completely submerged the TK Halli water pumping station. Clean water supply was "
-            "suspended across central Bengaluru for multiple days. In the eastern IT corridors "
-            "(ORR, Bellandur, Marathahalli), roads turned to lakes, prompting companies to mandate "
-            "remote work, while localized safety-related power blackouts occurred."
+            "Intense monsoon rain regularly inundates the nallah corridors of "
+            "Tilakwadi, Shastri Nagar and Vadgaon, waterlogging College Road and "
+            "NH-48 approaches and disrupting local water distribution. "
+            "Recurring reported pattern, not a single dated event."
         ),
     },
 ]
 
-VALID_STRESS_EVENTS = ("heatwave", "festival", "pipe_burst", "protest", "bengaluru_flood_aug2022")
+VALID_STRESS_EVENTS = ("heatwave", "festival", "pipe_burst", "protest", "monsoon_nallah_flood")
 VALID_COMPLAINT_TYPES = ("no-supply", "low-pressure", "leakage", "contamination", "other")
 
 ToolHandler = Callable[..., Awaitable[dict[str, Any]] | dict[str, Any]]
@@ -188,7 +187,7 @@ def search_civic_knowledge(db: Session, query: str, top_k: int = 5) -> dict[str,
         "embedding_method": "tfidf_sklearn",
         "citation_instruction": (
             "When using any fact from these matches, cite the source label explicitly "
-            "(e.g. 'Based on Complaint #12 in Indiranagar...')."
+            "(e.g. 'Based on Complaint #12 in Tilakwadi...')."
         ),
     }
 
@@ -328,11 +327,13 @@ async def get_traffic_status(db: Session, area: str) -> dict[str, Any]:
 async def run_metabolism_stress_test(db: Session, event_type: str) -> dict[str, Any]:
     et = (event_type or "").strip().lower().replace(" ", "_")
     aliases = {
-        "flood": "bengaluru_flood_aug2022",
-        "flood_2022": "bengaluru_flood_aug2022",
-        "aug2022_flood": "bengaluru_flood_aug2022",
-        "august_2022_flood": "bengaluru_flood_aug2022",
+        "flood": "monsoon_nallah_flood",
+        "monsoon_flood": "monsoon_nallah_flood",
+        "nallah_flood": "monsoon_nallah_flood",
+        "flood_2022": "monsoon_nallah_flood",
         "heat": "heatwave",
+        "summer_shortage": "heatwave",
+        "water_shortage": "heatwave",
     }
     et = aliases.get(et, et)
     if et not in VALID_STRESS_EVENTS:
@@ -445,7 +446,7 @@ TOOL_REGISTRY: dict[str, dict[str, Any]] = {
     "run_metabolism_stress_test": {
         "description": "Run a City Metabolism stress-test cascade simulation.",
         "params": {
-            "event_type": "one of: heatwave, festival, pipe_burst, protest, bengaluru_flood_aug2022",
+            "event_type": "one of: heatwave (summer water stress), festival (Ganesh/Dasara crowds), pipe_burst, protest, monsoon_nallah_flood",
         },
         "handler": run_metabolism_stress_test,
     },

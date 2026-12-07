@@ -40,8 +40,13 @@ def get_ward_baseline(name: str) -> dict | None:
     household_divisor = float(data.get("household_divisor", DEFAULT_HOUSEHOLD_DIVISOR))
     for ward in data.get("wards", []):
         if ward["name"].lower() == name.lower():
-            pop_2011 = int(ward["population_2011"])
-            population = project_population(pop_2011, growth_rate=growth_rate)
+            pop_2011 = ward.get("population_2011")
+            # Belagavi seed uses a simulated 2026 estimate directly (no census
+            # base year); fall back to projecting from 2011 when present.
+            if pop_2011 is None:
+                population = int(ward.get("population_estimate_2026") or 0)
+            else:
+                population = project_population(int(pop_2011), growth_rate=growth_rate)
             houses = project_households(population, household_divisor)
             return {
                 "name": ward["name"],

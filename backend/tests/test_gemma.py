@@ -53,15 +53,15 @@ def test_water_planning_fallback_routes_explicitly_not_by_ward_data_keyword():
     service = GemmaService()
     health_watch_prompt = (
         "Given the following ward data:\n"
-        "- Ward: Koramangala\n"
+        "- Ward: Hanuman Nagar\n"
         "- Stagnant water reports (7 days): 6\n"
     )
-    generic = service._fallback(health_watch_prompt, json_mode=False, fallback_type=None)
+    generic = service._fallback("", health_watch_prompt, json_mode=False, fallback_type=None)
     assert "allocation_litres" not in generic
     assert "offline mode" in generic.lower()
 
     water_prompt = 'Ward data: {"days_since_supply": 6, "complaints": 9, "available_water_litres": 50000}'
-    water_json = service._fallback(water_prompt, json_mode=True, fallback_type="water_planning")
+    water_json = service._fallback("", water_prompt, json_mode=True, fallback_type="water_planning")
     water = json.loads(water_json)
     assert water["priority"] == "High"
     assert water["supply_today"] is True

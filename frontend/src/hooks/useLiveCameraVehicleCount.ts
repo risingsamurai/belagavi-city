@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * Read-only access to all six live Caltrans camera feeds.
+ * Read-only access to all six stand-in Caltrans camera feeds.
  *
  * Single poll to GET /api/traffic-management/live-cameras — same backend cache
- * Command Signal reads. Does NOT hit Caltrans directly.
+ * Command Signal reads. Does NOT hit the camera feeds directly.
  *
  * Camera → junction mapping:
  *   Junction A: camera_1 (I-10 Archibald), camera_2 (I-10 Haven), camera_3 (I-10 Milliken W)

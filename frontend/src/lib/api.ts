@@ -38,6 +38,23 @@ export const api = {
       fetchApi<{ ward_name: string; days_since_supply: number; limit_days: number }[]>(
         "/api/water/fairness/warnings"
       ),
+    tankerDispatch: (limit = 10) =>
+      fetchApi<{
+        suggestions: {
+          ward_id: number;
+          ward_name: string;
+          supply_mode: string;
+          days_since_supply: number;
+          open_complaints: number;
+          suggested_tanker_kilolitres: number;
+          priority: string;
+          rationale: string;
+        }[];
+        total_candidates: number;
+        simulated?: boolean;
+        note?: string;
+        source_label?: string;
+      }>(`/api/water/tanker-dispatch?limit=${limit}`),
     overrideSchedule: (wardId: number, data: { supply_today: boolean; override_reason: string }) =>
       fetchApi<WaterSchedule>(`/api/water/schedule/${wardId}/override`, {
         method: "PATCH",
@@ -205,7 +222,7 @@ export const api = {
         method: "POST",
         body: JSON.stringify({
           message,
-          system_prompt: systemPrompt || "You are DystopiaCITY, a helpful assistant.",
+          system_prompt: systemPrompt || "You are Belagavi CityPulse, a helpful assistant.",
         }),
       }),
   },
@@ -308,6 +325,10 @@ export interface Ward extends SourceTagged {
   lat: number;
   lng: number;
   polygon?: number[][];
+  supply_mode?: "24x7" | "intermittent";
+  sourced_anchor?: boolean;
+  simulated?: boolean;
+  note?: string;
 }
 
 export interface WaterSchedule extends SourceTagged {
@@ -326,6 +347,10 @@ export interface WaterSchedule extends SourceTagged {
   overridden?: boolean;
   override_reason?: string | null;
   sub_localities: SubLocality[];
+  supply_mode?: "24x7" | "intermittent";
+  sourced_anchor?: boolean;
+  simulated?: boolean;
+  note?: string;
 }
 
 export interface TriagePrecedentCase {
@@ -540,8 +565,9 @@ export interface HistoricalValidation {
   title: string;
   date: string;
   description: string;
-  source_url: string;
+  source_url: string | null;
   model_comparison: string;
+  simulated?: boolean;
 }
 
 export interface StressTestResult {

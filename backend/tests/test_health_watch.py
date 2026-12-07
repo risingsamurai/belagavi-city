@@ -11,7 +11,7 @@ from app.services.health_watch import (
     _compute_heat_index_norm,
     WEIGHTS,
     NORM_CEILINGS,
-    BENGALURU_SEASONAL_NORM_C,
+    CITY_SEASONAL_NORM_C,
 )
 
 
@@ -37,14 +37,14 @@ def test_risk_score_stagnant_only():
 
 def test_heat_index_zero_anomaly_basavanagudi():
     """Regression: 22.6°C with 75% humidity — anomaly is 0 so score must be 0.
-    This was the Basavanagudi bug: humidity phantom inflating score when temp < norm."""
+    This was the Vadgaon bug: humidity phantom inflating score when temp < norm."""
     norm = _compute_heat_index_norm(22.6, 75.0)
     assert norm == 0.0, f"Humidity phantom bug regression: expected 0.0, got {norm}"
 
 
 def test_heat_index_zero_anomaly_at_norm():
     """Exactly at seasonal norm → 0 anomaly → 0 score, even with high humidity."""
-    norm = _compute_heat_index_norm(BENGALURU_SEASONAL_NORM_C, 90.0)
+    norm = _compute_heat_index_norm(CITY_SEASONAL_NORM_C, 90.0)
     assert norm == 0.0
 
 
@@ -111,26 +111,26 @@ def test_prompt_echo_detects_role_prefix():
 
 def test_prompt_echo_detects_constraint_prefix():
     """Regression: 'Constraint 1' in the first 300 chars must flag as prompt echo."""
-    bad = "Constraint 1: You never diagnose individuals.\nConstraint 4 (Input Data): Ward: Marathahalli"
+    bad = "Constraint 1: You never diagnose individuals.\nConstraint 4 (Input Data): Ward: Veerbhadra Nagar"
     assert _is_prompt_echo(bad) is True
 
 
 def test_prompt_echo_detects_ward_data_block():
     """Response beginning with '- Ward:' (the data block echo) must be flagged."""
-    bad = "- Ward: Koramangala\n- Stagnant water reports (7 days): 9\n- Temperature anomaly: +0.0°C"
+    bad = "- Ward: Hanuman Nagar\n- Stagnant water reports (7 days): 9\n- Temperature anomaly: +0.0°C"
     assert _is_prompt_echo(bad) is True
 
 
 def test_prompt_echo_detects_given_the_following():
     """'Given the following ward data' echoed back must be flagged."""
-    bad = "Given the following ward data:\n- Ward: HSR Layout\n..."
+    bad = "Given the following ward data:\n- Ward: Nanawadi\n..."
     assert _is_prompt_echo(bad) is True
 
 
 def test_prompt_echo_clean_prose_passes():
     """A real 2-sentence Gemma explanation must NOT be flagged."""
     good = (
-        "HSR Layout faces elevated environmental risk due to six stagnant-water reports "
+        "Nanawadi faces elevated environmental risk due to six stagnant-water reports "
         "and seven health-tagged complaints over the past week. "
         "These conditions create favourable breeding grounds for vector-borne risk."
     )
@@ -139,7 +139,7 @@ def test_prompt_echo_clean_prose_passes():
 
 def test_prompt_echo_clean_prose_intervention_passes():
     """A real intervention suggestion must NOT be flagged."""
-    good = "Deploy fogging teams to the three largest reported stagnant-water sites in HSR Layout within 48 hours."
+    good = "Deploy fogging teams to the three largest reported stagnant-water sites in Nanawadi within 48 hours."
     assert _is_prompt_echo(good) is False
 
 
@@ -153,7 +153,7 @@ def test_clean_prose_response_returns_fallback_on_echo():
 
 def test_clean_prose_response_returns_text_on_good_response():
     """_clean_prose_response must return the original text when it is clean prose."""
-    good     = "BTM Layout shows elevated risk due to high stagnant water and complaint density."
+    good     = "Vadgaon shows elevated risk due to high stagnant water and complaint density."
     fallback = "Fallback explanation text."
     result   = _clean_prose_response(good, fallback)
     assert result == good
@@ -161,7 +161,7 @@ def test_clean_prose_response_returns_text_on_good_response():
 
 def test_clean_prose_response_returns_fallback_on_offline_string():
     """Offline Gemma fallback must be replaced with ward-specific prose."""
-    offline = "DystopiaCITY offline mode: configure GOOGLE_API_KEY or Ollama for live Gemma 4."
+    offline = "Belagavi CityPulse offline mode: configure GOOGLE_API_KEY or Ollama for live Gemma 4."
     fallback = "Ward-specific causal explanation."
     assert _is_offline_fallback(offline) is True
     assert _clean_prose_response(offline, fallback) == fallback

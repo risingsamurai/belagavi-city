@@ -41,6 +41,10 @@ class WaterScheduleResponse(BaseModel):
     overridden: bool | None = False
     override_reason: str | None = None
     sub_localities: list[SubLocality] = Field(default_factory=list)
+    supply_mode: str | None = None
+    sourced_anchor: bool | None = None
+    simulated: bool | None = None
+    note: str | None = None
     source_type: str | None = None
     source_label: str | None = None
     source_detail: str | None = None
@@ -107,6 +111,12 @@ async def generate_schedule(db: Session = Depends(get_db)):
 @router.get("/fairness/warnings")
 def fairness_warnings(db: Session = Depends(get_db)):
     return water.get_fairness_warnings(db)
+
+
+@router.get("/tanker-dispatch")
+def tanker_dispatch(db: Session = Depends(get_db), limit: int = 10):
+    """Tanker dispatch suggestions for intermittent-supply wards in outage."""
+    return water.get_tanker_dispatch_suggestions(db, limit=min(limit, 25))
 
 
 @router.patch("/schedule/{ward_id}/override", response_model=WaterScheduleResponse)
@@ -188,7 +198,7 @@ async def citizen_ask(data: CitizenAskRequest):
         return await water.answer_citizen_question(data.question, data.ward_context)
     except Exception as e:
         return {
-            "answer": "I'm unable to answer that right now. Please contact BWSSB helpline at 1916 for assistance.",
+            "answer": "I'm unable to answer that right now. Please contact the KUWS&DB / BCC water helpline for assistance.",
             "error": str(e),
         }
 

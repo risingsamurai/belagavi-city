@@ -21,7 +21,7 @@ interface GemmaChatProps {
 export default function GemmaChat({
   systemPrompt,
   initialMessage,
-  placeholder = "Ask DystopiaCITY...",
+  placeholder = "Ask Belagavi...",
   className = "",
 }: GemmaChatProps) {
   const [messages, setMessages] = useState<Message[]>(
@@ -89,7 +89,7 @@ export default function GemmaChat({
       <div className="max-h-96 space-y-3 overflow-y-auto">
         {messages.length === 0 && !error && (
           <div className="text-center text-sm text-slate-400">
-            Start a conversation with DystopiaCITY
+            Start a conversation with Belagavi CityPulse
           </div>
         )}
         {messages.map((msg) => (

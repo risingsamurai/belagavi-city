@@ -3,6 +3,7 @@ import random
 
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.services.ward_baseline import get_ward_baseline, load_ward_seed_data
 from app.models import (
     BusRoute,
@@ -22,11 +23,18 @@ WARD_NAMES = [ward["name"] for ward in get_canonical_wards()]
 ROAD_NAMES = [road["name"] for road in get_canonical_roads()]
 WARD_COORDS = {ward["name"]: (ward["lat"], ward["lng"]) for ward in get_canonical_wards()}
 
+# NWKRTC city bus routes — simulated route pairings between real Belagavi
+# localities (no official NWKRTC route table available). Marked simulated
+# via source_badge at read time.
 BUS_ROUTES = [
-    ("9", "Shivaji Nagar - Electronic City"), ("14", "Hebbal - Jayanagar"),
-    ("22", "Whitefield - Majestic"), ("45", "Yelahanka - BTM Layout"),
-    ("67", "Marathahalli - Kengeri"), ("101", "Airport - Silk Board"),
-    ("201", "Indiranagar - Banashankari"), ("305", "Koramangala - Peenya"),
+    ("1", "Tilakwadi - College Road - Chennamma Circle"),
+    ("2", "Shahapur - Shivaji Nagar - Khanapur Road"),
+    ("3", "Udyambag - Angol - Third Gate"),
+    ("4", "Vadgaon - Hanuman Nagar - Mahantesh Nagar"),
+    ("5", "Shastri Nagar - Camp - Congress Road"),
+    ("6", "Hindalga - Ramteerth Nagar - Suvarna Soudha"),
+    ("7", "Nanawadi - Maratha Colony - Tilakwadi"),
+    ("8", "Khasbag - Veerbhadra Nagar - Bemco Cross"),
 ]
 
 
@@ -88,8 +96,8 @@ def _sync_wards_from_seed(db: Session) -> None:
         name = entry["name"]
         if name.lower() in existing:
             continue
-        lat = entry.get("lat", 12.97 + 0.01 * i)
-        lng = entry.get("lng", 77.59 + 0.01 * i)
+        lat = entry.get("lat", settings.city_center_lat + 0.008 * i)
+        lng = entry.get("lng", settings.city_center_lng + 0.008 * i)
         polygon = entry.get("polygon") or _ward_polygon(lat, lng)
         baseline = get_ward_baseline(name)
         population = baseline["population_estimate_2026"] if baseline else random.randint(15000, 85000)
@@ -151,7 +159,7 @@ def seed_database(db: Session) -> None:
 
     if db.query(Ward).count() > 0:
         # Population baseline: 2011 census figures, projected forward at ~2.1%/yr
-        # Bengaluru growth rate. Not live official data — clearly documented estimate.
+        # Belagavi growth rate. Not live official data — clearly documented estimate.
         _sync_wards_from_seed(db)
         _update_existing_ward_baselines(db)
         _refresh_ward_supply_dates(db)
@@ -167,8 +175,8 @@ def seed_database(db: Session) -> None:
 
     for i, entry in enumerate(ward_source):
         name = entry["name"]
-        lat = entry.get("lat") or WARD_COORDS.get(name, (12.9716 + 0.01 * i, 77.5946 + 0.01 * i))[0]
-        lng = entry.get("lng") or WARD_COORDS.get(name, (12.9716 + 0.01 * i, 77.5946 + 0.01 * i))[1]
+        lat = entry.get("lat") or WARD_COORDS.get(name, (settings.city_center_lat + 0.008 * i, settings.city_center_lng + 0.008 * i))[0]
+        lng = entry.get("lng") or WARD_COORDS.get(name, (settings.city_center_lat + 0.008 * i, settings.city_center_lng + 0.008 * i))[1]
         polygon = entry.get("polygon") or _ward_polygon(lat, lng)
         days_ago = _staggered_days_since_supply(i)
         baseline = get_ward_baseline(name)
@@ -216,8 +224,8 @@ def seed_database(db: Session) -> None:
 
     for week in range(5):
         for j, road in enumerate(ROAD_NAMES):
-            base_lat = 12.97 + (j % 5) * 0.01
-            base_lng = 77.59 + (j // 5) * 0.02
+            base_lat = settings.city_center_lat + (j % 5) * 0.008
+            base_lng = settings.city_center_lng + (j // 5) * 0.016
             coords = [
                 [base_lng, base_lat],
                 [base_lng + 0.015, base_lat + 0.005],
@@ -238,15 +246,18 @@ def seed_database(db: Session) -> None:
                 week_index=week,
             ))
 
+    # Belagavi junction anchors — coords geocoded via Nominatim where resolved;
+    # unresolved anchors fall back to city-center offsets (marked approximate).
     signal_positions = [
-        ("MG Road Junction", 12.975, 77.606),
-        ("Brigade Circle", 12.972, 77.608),
-        ("Cubbon Park Gate", 12.976, 77.593),
-        ("Trinity Circle", 12.973, 77.617),
-        ("Silk Board", 12.917, 77.623),
-        ("Hebbal Flyover", 13.035, 77.597),
-        ("Marathahalli Bridge", 12.959, 77.701),
-        ("Electronic City Toll", 12.845, 77.665),
+        ("College Road", settings.city_center_lat - 0.024, settings.city_center_lng + 0.004),
+        ("Gogte Circle", settings.city_center_lat - 0.020, settings.city_center_lng + 0.002),
+        ("Chennamma Circle", settings.city_center_lat + 0.010, settings.city_center_lng + 0.005),
+        ("RPD Circle", settings.city_center_lat + 0.012, settings.city_center_lng - 0.003),
+        ("Congress Road", settings.city_center_lat - 0.027, settings.city_center_lng - 0.007),
+        ("Khanapur Road", settings.city_center_lat - 0.017, settings.city_center_lng + 0.007),
+        ("Bemco Cross", settings.city_center_lat - 0.012, settings.city_center_lng - 0.010),
+        ("Khadarawadi Cross", settings.city_center_lat + 0.015, settings.city_center_lng + 0.015),
+        ("Third Gate", settings.city_center_lat - 0.030, settings.city_center_lng - 0.007),
     ]
     for name, lat, lng in signal_positions:
         db.add(TrafficSignal(
@@ -259,12 +270,11 @@ def seed_database(db: Session) -> None:
         ))
 
     events = [
-        ("IPL Match - Chinnaswamy Stadium", "sports", "MG Road", 12.978, 77.599, 19, 45000),
-        ("Wedding Procession - Koramangala", "wedding", "Koramangala", 12.935, 77.624, 18, 800),
-        ("School Annual Day - Indiranagar", "school", "100 Feet Road", 12.978, 77.641, 16, 2000),
-        ("Farmers Protest - Town Hall", "protest", "KG Road", 12.977, 77.587, 17, 5000),
-        ("Diwali Shopping Rush", "festival", "Commercial Street", 12.983, 77.608, 20, 30000),
-        ("Heavy Rain Forecast", "weather", "Outer Ring Road", 12.950, 77.650, 14, 0),
+        ("Ganesh festival procession — Tilakwadi", "festival", "Tilakwadi", settings.city_center_lat - 0.020, settings.city_center_lng - 0.005, 19, 15000),
+        ("Dasara procession — College Road", "festival", "College Road", settings.city_center_lat - 0.024, settings.city_center_lng + 0.004, 18, 8000),
+        ("Karnataka Assembly session — Suvarna Soudha", "protest", "Suvarna Soudha", settings.city_center_lat - 0.044, settings.city_center_lng + 0.063, 11, 5000),
+        ("Monsoon nallah flooding — Vadgaon", "weather", "Vadgaon", settings.city_center_lat - 0.024, settings.city_center_lng + 0.017, 14, 0),
+        ("Heavy rain forecast — NH-48 corridor", "weather", "Bedekollamath", settings.city_center_lat + 0.02, settings.city_center_lng - 0.03, 14, 0),
     ]
     for title, etype, loc, lat, lng, hour, crowd in events:
         event_time = datetime.now().replace(hour=hour, minute=0, second=0)

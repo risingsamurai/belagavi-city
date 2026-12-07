@@ -121,17 +121,17 @@ def ambulance_corridor(db: Session, start_lat: float, start_lng: float, end_lat:
 def alternative_routes(db: Session, from_road: str, to_road: str) -> list[dict]:
     return [
         {
-            "route": f"{from_road} → Residency Road → {to_road}",
+            "route": f"{from_road} → Khanapur Road → {to_road}",
             "eta_minutes": 18,
             "congestion": "low",
             "reasoning": "Parallel route with 35% less traffic based on current signal data.",
             **source_badge(DataTier.ESTIMATED, "AI-generated alternative route"),
         },
         {
-            "route": f"{from_road} → Cubbon Road → {to_road}",
+            "route": f"{from_road} → Hanuman Nagar Road → {to_road}",
             "eta_minutes": 22,
             "congestion": "medium",
-            "reasoning": "Slightly longer but avoids MG Road bottleneck.",
+            "reasoning": "Slightly longer but avoids College Road bottleneck.",
             **source_badge(DataTier.ESTIMATED, "AI-generated alternative route"),
         },
     ]

@@ -14,6 +14,7 @@ import LoadingSkeleton, { StatCardSkeleton, MapSkeleton } from "@/components/Loa
 import DataError from "@/components/DataError";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { TiltCard } from "@/components/TiltCard";
+import { CITY } from "@/lib/city";
 
 interface CarData {
   id: string;
@@ -64,13 +65,16 @@ export default function TrafficPage() {
   useEffect(() => {
     load();
 
-    // Initialize 40 cars with random positions and velocities
+    // Initialize 40 cars with random positions and velocities within city bounds
+    const [minLng, minLat, maxLng, maxLat] = CITY.bounds;
+    const spanLng = maxLng - minLng;
+    const spanLat = maxLat - minLat;
     const initialCars: CarData[] = [];
     for (let i = 0; i < 40; i++) {
       initialCars.push({
         id: `car-${i}`,
-        lat: 12.97 + Math.random() * 0.03,
-        lng: 77.59 + Math.random() * 0.03,
+        lat: minLat + Math.random() * spanLat * 0.5,
+        lng: minLng + Math.random() * spanLng * 0.5,
         velocityLat: (Math.random() - 0.5) * 0.002,
         velocityLng: (Math.random() - 0.5) * 0.002,
         crashed: false,
@@ -87,8 +91,8 @@ export default function TrafficPage() {
             if (car.crashTime && Date.now() - car.crashTime > 3000) {
               return {
                 ...car,
-                lat: 12.97 + Math.random() * 0.03,
-                lng: 77.59 + Math.random() * 0.03,
+                lat: minLat + Math.random() * spanLat * 0.5,
+                lng: minLng + Math.random() * spanLng * 0.5,
                 velocityLat: (Math.random() - 0.5) * 0.002,
                 velocityLng: (Math.random() - 0.5) * 0.002,
                 crashed: false,
@@ -103,11 +107,11 @@ export default function TrafficPage() {
           let newLng = car.lng + car.velocityLng;
 
           // Bounce off boundaries
-          if (newLat < 12.97 || newLat > 13.0) {
+          if (newLat < minLat || newLat > minLat + spanLat * 0.5) {
             car.velocityLat *= -1;
             newLat = car.lat + car.velocityLat;
           }
-          if (newLng < 77.59 || newLng > 77.62) {
+          if (newLng < minLng || newLng > minLng + spanLng * 0.5) {
             car.velocityLng *= -1;
             newLng = car.lng + car.velocityLng;
           }
@@ -167,10 +171,10 @@ export default function TrafficPage() {
   const triggerAmbulance = async () => {
     try {
       const result = await api.traffic.ambulance({
-        start_lat: 12.978,
-        start_lng: 77.599,
-        end_lat: 12.917,
-        end_lng: 77.623,
+        start_lat: CITY.centerLatLng.lat,
+        start_lng: CITY.centerLatLng.lng,
+        end_lat: CITY.centerLatLng.lat - 0.01,
+        end_lng: CITY.centerLatLng.lng + 0.01,
       });
       setCorridor(result);
     } catch (e) {
@@ -180,7 +184,7 @@ export default function TrafficPage() {
 
   const getAltRoutes = async () => {
     try {
-      const routes = await api.traffic.altRoutes("MG Road", "Silk Board");
+      const routes = await api.traffic.altRoutes("College Road", "Gogte Circle");
       setAltRoutes(routes);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to fetch alternative routes");

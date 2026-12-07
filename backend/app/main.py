@@ -32,7 +32,7 @@ from app.services.live_camera import live_camera_background_loop
 STATIC_DIR = Path(__file__).parent / "static"
 STATIC_DIR.mkdir(parents=True, exist_ok=True)
 
-logger = logging.getLogger("dystopiacity")
+logger = logging.getLogger("belagavi_citypulse")
 
 
 def _mask_secret(value: str) -> str:
@@ -75,7 +75,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="DystopiaCITY",
+    title="Belagavi CityPulse",
     description="Unified intelligence platform for sustainable cities",
     version="1.0.0",
     lifespan=lifespan,
@@ -127,7 +127,7 @@ app.mount(
 def health():
     return {
         "status": "ok",
-        "platform": "DystopiaCITY",
+        "platform": "Belagavi CityPulse",
         "gemma_model": settings.gemma_model_id,
         "ai_mode": "live" if (settings.google_api_key or settings.gemma_api_key) else "fallback",
     }

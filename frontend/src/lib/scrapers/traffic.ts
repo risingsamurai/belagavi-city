@@ -1,17 +1,18 @@
 import type { TrafficReading } from "./types";
 import { getCached, setCache } from "./cache";
+import { CITY } from "@/lib/city";
 
-const BENGALURU = { lat: 12.9716, lng: 77.5946 };
-const CACHE_KEY = "traffic-bengaluru";
+const CITY_CENTER = CITY.centerLatLng;
+const CACHE_KEY = `traffic-${CITY.name.toLowerCase()}`;
 const TTL_MS = 5 * 60 * 1000;
 
 const FALLBACK: TrafficReading = {
-  lat: BENGALURU.lat,
-  lng: BENGALURU.lng,
+  lat: CITY_CENTER.lat,
+  lng: CITY_CENTER.lng,
   currentSpeedKmh: 28,
   freeFlowSpeedKmh: 45,
   congestionPct: 38,
-  roadName: "MG Road corridor (cached fallback)",
+  roadName: "College Road corridor (cached fallback)",
   source: "TomTom Traffic (fallback)",
   sourceType: "cached",
   fetchedAt: new Date(0).toISOString(),
@@ -20,8 +21,8 @@ const FALLBACK: TrafficReading = {
 };
 
 export async function fetchTraffic(
-  lat = BENGALURU.lat,
-  lng = BENGALURU.lng,
+  lat = CITY_CENTER.lat,
+  lng = CITY_CENTER.lng,
 ): Promise<TrafficReading> {
   const key = `${CACHE_KEY}-${lat.toFixed(3)}-${lng.toFixed(3)}`;
   const apiKey = process.env.TOMTOM_API_KEY;
@@ -64,8 +65,23 @@ export async function fetchTraffic(
     const segment = data.flowSegmentData;
     const current = segment?.currentSpeed ?? null;
     const freeFlow = segment?.freeFlowSpeed ?? 1;
-    const congestion =
-      current !== null ? Math.round(100 - Math.min(100, (current / freeFlow) * 100)) : null;
+
+    // TomTom coverage at Belagavi is sparse — when no usable flow segment is
+    // returned, fall back to the rule-based baseline and flag it clearly.
+    if (!segment || current === null) {
+      const cachedFb = await getCached<TrafficReading>(key);
+      if (cachedFb) {
+        return { ...cachedFb, cached: true, stale: true, sourceType: "cached" };
+      }
+      return {
+        ...FALLBACK,
+        source: "Estimated baseline — limited live TomTom coverage at Belagavi",
+        sourceType: "estimated",
+        fetchedAt: new Date().toISOString(),
+      };
+    }
+
+    const congestion = Math.round(100 - Math.min(100, (current / freeFlow) * 100));
 
     const reading: TrafficReading = {
       lat,

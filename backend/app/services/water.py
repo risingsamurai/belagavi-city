@@ -5,6 +5,7 @@ from typing import Optional
 import random
 from sqlalchemy.orm import Session
 
+from app.data.water_zones import supply_mode_for
 from app.models import Ward, WaterComplaint, WaterSchedule
 from app.services.data_sources import DataTier, source_badge
 from app.services.fairness import (
@@ -16,7 +17,7 @@ from app.services.fairness import (
 from app.services.gemma import gemma
 from app.services.rag_retrieval import get_similar_resolved_complaints
 
-logger = logging.getLogger("dystopiacity.water")
+logger = logging.getLogger("belagavi_citypulse.water")
 
 LEGACY_PLACEHOLDER_MARKER = "standard allocation"
 
@@ -27,7 +28,7 @@ CRITICAL: Do NOT invent or hallucinate reasons like "citywide budget exhausted",
 If supply_today is false, explain honestly that the ward is on a scheduled rotation and it is not yet their turn based on the fairness score and target gap days.
 Return JSON: { "reasoning": string }"""
 
-WATER_TRIAGE_RAG_PROMPT = """You are a BWSSB water utility triage assistant.
+WATER_TRIAGE_RAG_PROMPT = """You are a Belagavi water utility triage assistant for the Belagavi City Corporation (BCC) / KUWS&DB / L&T 24x7 water project.
 Base your recommendation only on the historical cases provided below.
 If fewer than 2 relevant cases are provided, say plainly that there isn't enough history yet and give a general estimate instead of a confident precedent-based one.
 Do not invent past cases that weren't given to you.
@@ -138,6 +139,7 @@ def _schedule_to_dict(schedule: WaterSchedule, ward_name: str) -> dict:
         "overridden": bool(schedule.overridden),
         "override_reason": schedule.override_reason,
         "sub_localities": sub_localities,
+        **supply_mode_for(ward_name),
         **source_badge(DataTier.ESTIMATED, "Schedule from fairness engine + census-grounded ward data"),
     }
 
@@ -166,6 +168,7 @@ def _ward_to_dict(w: Ward) -> dict:
         "lat": w.lat,
         "lng": w.lng,
         "polygon": w.polygon,
+        **supply_mode_for(w.name),
         **source_badge(DataTier.REPORTED, "Ward identity is real; population is 2011 census projected forward"),
     }
 
@@ -211,6 +214,7 @@ async def _phrase_schedule_reasoning(
 ) -> str:
     facts = {
         "ward_name": ward.name,
+        "supply_mode": supply_mode_for(ward.name)["supply_mode"],
         "supply_today": supply_today,
         "days_since_supply": days_since,
         "target_gap_days": TARGET_SUPPLY_GAP_DAYS,
@@ -311,9 +315,15 @@ async def generate_schedule(db: Session) -> list[dict]:
         days_since = entry["days_since"]
         score = entry["score"]
         forced = entry["forced"]
+        zone = supply_mode_for(ward.name)
         supply_today = ward.id in scheduled_ward_ids
         allocation = allocations.get(ward.id, 0)
-        priority = priority_label(score, forced)
+        if zone["supply_mode"] == "24x7":
+            # 24x7 zones (Hidkal bulk supply via L&T project) are not rationed
+            # by the intermittent-supply fairness rotation.
+            supply_today = True
+            allocation = round(ward.avg_daily_consumption * 1.05)
+        priority = "24x7" if zone["supply_mode"] == "24x7" else priority_label(score, forced)
         open_issues = _open_complaints_for_ward(db, ward.id)
 
         reasoning = await _phrase_schedule_reasoning(
@@ -326,7 +336,12 @@ async def generate_schedule(db: Session) -> list[dict]:
         )
 
         default_start, default_end = _default_supply_window(priority, index)
-        duration = round(max(1.5, allocation / max(ward.avg_daily_consumption, 1) * 2), 1) if supply_today else 0
+        if zone["supply_mode"] == "24x7":
+            default_start, default_end = "00:00", "23:59"
+        duration = (
+            24.0 if zone["supply_mode"] == "24x7"
+            else round(max(1.5, allocation / max(ward.avg_daily_consumption, 1) * 2), 1) if supply_today else 0
+        )
         sub_localities = generate_sub_localities(ward.name, allocation) if supply_today else []
 
         schedule = WaterSchedule(
@@ -636,7 +651,8 @@ async def triage_complaint(description: str, issue_type: str) -> dict:
 
 async def draft_announcement(area: str, hint: str) -> dict:
     system = (
-        "You are a municipal communications assistant for BWSSB water utility. "
+        "You are a municipal communications assistant for the Belagavi City Corporation "
+        "(BCC) / KUWS&DB water supply. "
         "Draft a concise, professional citizen announcement. "
         "Return JSON: { \"draft\": string }. "
         "Keep the draft under 60 words. Use a courteous, reassuring tone."
@@ -659,7 +675,8 @@ async def draft_announcement(area: str, hint: str) -> dict:
 
 async def answer_citizen_question(question: str, ward_context: dict) -> dict:
     system = (
-        "You are a helpful BWSSB water supply assistant answering citizen questions. "
+        "You are a helpful Belagavi water supply assistant (BCC / KUWS&DB / L&T) "
+        "answering citizen questions. "
         "Use only the provided ward data. Answer in 2-3 clear sentences, using specific numbers "
         "from the ward context provided (days since supply, time windows, complaint counts). "
         "Return JSON: { \"answer\": string }."
@@ -716,3 +733,64 @@ async def issue_insights(issue_summary: list[dict]) -> dict:
                 "Consider deploying additional field teams to high-complaint wards and scheduling preventive maintenance."
             ),
         }
+
+
+def get_tanker_dispatch_suggestions(db: Session, limit: int = 10) -> dict:
+    """Suggest tanker dispatches for intermittent wards in outage/stress.
+
+    Intermittent-supply wards (non-24x7) that have gone >=2 days without
+    supply, or have open complaints, are candidates for emergency tanker
+    support — the standard BCC/KUWS&DB mitigation for the twice-weekly
+    supply cycle breaking down.
+    """
+    today = date.today()
+    candidates = []
+    for ward in db.query(Ward).all():
+        zone = supply_mode_for(ward.name)
+        if zone["supply_mode"] == "24x7":
+            continue
+        days_since = (today - ward.last_supply_date).days
+        open_issues = _open_complaints_for_ward(db, ward.id)
+        shortage = days_since >= 2 or open_issues >= 3 or ward.leakage_reports >= 3
+        if not shortage:
+            continue
+        deficit_litres = max(
+            0,
+            round(ward.avg_daily_consumption * max(0, days_since - 1)),
+        )
+        candidates.append({
+            "ward_id": ward.id,
+            "ward_name": ward.name,
+            "supply_mode": zone["supply_mode"],
+            "days_since_supply": days_since,
+            "open_complaints": open_issues,
+            "leakage_reports": ward.leakage_reports,
+            "population": int(ward.population),
+            "suggested_tanker_kilolitres": round(deficit_litres / 10000, 1),
+            "priority": (
+                "critical" if days_since >= 5 or open_issues >= 8
+                else "high" if days_since >= 3 or open_issues >= 5
+                else "medium"
+            ),
+            "lat": ward.lat,
+            "lng": ward.lng,
+            "rationale": (
+                f"{days_since} days without piped supply and {open_issues} open "
+                f"complaint(s); interim tanker support recommended until the "
+                f"next scheduled supply window."
+            ),
+        })
+
+    rank = {"critical": 0, "high": 1, "medium": 2}
+    candidates.sort(key=lambda c: (rank[c["priority"]], -c["days_since_supply"]))
+    return {
+        "suggestions": candidates[:limit],
+        "total_candidates": len(candidates),
+        "simulated": True,
+        "note": (
+            "Tanker dispatch suggestions are rule-based estimates for the "
+            "intermittent-supply zones; tanker fleet and depot locations are "
+            "not modelled."
+        ),
+        **source_badge(DataTier.ESTIMATED, "Rule-based tanker dispatch heuristic for intermittent wards"),
+    }

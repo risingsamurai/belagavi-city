@@ -58,6 +58,27 @@ function wardMapStyle(sched: WaterSchedule | undefined) {
   return { fill: "#22c55e", line: "#4ade80" };
 }
 
+function SupplyModeBadge({ mode, simulated }: { mode?: string; simulated?: boolean }) {
+  if (!mode) return null;
+  const is247 = mode === "24x7";
+  return (
+    <span className="inline-flex items-center gap-1">
+      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${
+        is247
+          ? "bg-sky-500/15 text-sky-300 border-sky-500/30"
+          : "bg-amber-500/15 text-amber-300 border-amber-500/30"
+      }`}>
+        {is247 ? "24x7 SUPPLY" : "INTERMITTENT"}
+      </span>
+      {simulated && (
+        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-500/15 text-slate-300 border border-slate-500/30">
+          SIMULATED
+        </span>
+      )}
+    </span>
+  );
+}
+
 function wardPopupHtml(ward: Ward, sched: WaterSchedule | undefined) {
   const status = !sched
     ? "No data"
@@ -66,9 +87,13 @@ function wardPopupHtml(ward: Ward, sched: WaterSchedule | undefined) {
     : sched.supply_today
     ? "Scheduled"
     : "Waiting";
+  const mode = ward.supply_mode ?? sched?.supply_mode;
+  const sim = ward.simulated ?? sched?.simulated;
+  const modeLabel = mode === "24x7" ? "24x7" : mode === "intermittent" ? "Intermittent (~2x/week)" : "";
   return `<div style="font-size:12px;line-height:1.5">
     <strong>${ward.name}</strong><br/>
     <b>Status:</b> ${status}<br/>
+    ${modeLabel ? `<b>Supply:</b> ${modeLabel}${sim ? " (simulated)" : ""}<br/>` : ""}
     <b>Allocation:</b> ${sched?.supply_today ? `${formatLitres(sched.allocation_litres)} L` : "—"}<br/>
     <b>Window:</b> ${sched?.supply_today ? `${sched.supply_start_time}–${sched.supply_end_time}` : "—"}<br/>
     <span style="color:#94a3b8">${sched?.reasoning ?? "No reasoning available"}</span>
@@ -275,9 +300,9 @@ export default function WaterPage() {
           open_issues: ward?.complaints ?? 0,
         },
       });
-      setQaAnswer(result.answer ?? "I couldn't find an answer. Please contact BWSSB at 1916.");
+      setQaAnswer(result.answer ?? "I couldn't find an answer. Please contact KUWS&DB or BCC water helpline.");
     } catch {
-      setQaAnswer("Unable to reach AI assistant right now. Please try again or call BWSSB helpline: 1916.");
+      setQaAnswer("Unable to reach AI assistant right now. Please try again or call the KUWS&DB/BCC helpline.");
     } finally {
       setQaLoading(false);
     }
@@ -582,6 +607,7 @@ export default function WaterPage() {
                 </select>
                 {wardSchedule && (
                   <div className="space-y-3">
+                    <SupplyModeBadge mode={wardSchedule.supply_mode} simulated={wardSchedule.simulated} />
                     {wardSchedule.supply_today && (
                       <div className="flex justify-between text-sm">
                         <span className="text-slate-400">Supply Window</span>
@@ -652,7 +678,7 @@ export default function WaterPage() {
                 )}
 
                 <p className="text-xs text-accent mt-3">
-                  Ask DystopiaCITY: &quot;How can I save water this summer?&quot;
+                  Ask Belagavi CityPulse: &quot;How can I save water this summer?&quot;
                 </p>
               </div>
 
@@ -716,7 +742,7 @@ export default function WaterPage() {
               <h3 className="font-medium">Recent Water Alerts &amp; News</h3>
             </div>
             <div className="flex items-center gap-2">
-              <DataSourceBadge type="live" detail="Scraped via Jina Reader — BWSSB & local news" />
+              <DataSourceBadge type="live" detail="Scraped via Jina Reader — KUWS&DB & local news" />
               <span className="text-xs text-slate-500">Refreshes every 20 min</span>
             </div>
           </div>

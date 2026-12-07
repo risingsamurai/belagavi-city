@@ -1,13 +1,14 @@
 import type { AirQualityReading } from "./types";
 import { getCached, setCache } from "./cache";
+import { CITY } from "@/lib/city";
 
-const BENGALURU = { lat: 12.9716, lng: 77.5946 };
-const CACHE_KEY = "airquality-bengaluru";
+const CITY_CENTER = CITY.centerLatLng;
+const CACHE_KEY = `airquality-${CITY.name.toLowerCase()}`;
 const TTL_MS = 15 * 60 * 1000;
 
 const FALLBACK: AirQualityReading = {
-  lat: BENGALURU.lat,
-  lng: BENGALURU.lng,
+  lat: CITY_CENTER.lat,
+  lng: CITY_CENTER.lng,
   aqi: 85,
   pm25: 42,
   pm10: 68,
@@ -20,8 +21,8 @@ const FALLBACK: AirQualityReading = {
 };
 
 export async function fetchAirQuality(
-  lat = BENGALURU.lat,
-  lng = BENGALURU.lng,
+  lat = CITY_CENTER.lat,
+  lng = CITY_CENTER.lng,
 ): Promise<AirQualityReading> {
   const key = `${CACHE_KEY}-${lat.toFixed(2)}-${lng.toFixed(2)}`;
 

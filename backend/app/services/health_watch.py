@@ -14,7 +14,7 @@ Formula (weighted, fully documented):
 Normalisation reference ranges (documented per input):
   stagnant_reports: 0 reports → 0.0, 15+ reports → 1.0
   heat_index:       0°C anomaly → 0.0, 6°C+ anomaly → 1.0
-                    (seasonal norm for Bengaluru: 28°C)
+                    (seasonal norm for Belagavi: 28°C)
   complaint_density: 0 complaints → 0.0, 20+ complaints → 1.0
   metabolism_stress: 0% water delta → 0.0, -30% (or worse) → 1.0
                     (positive delta contributes 0 — no false signal)
@@ -31,6 +31,7 @@ from typing import Any
 import httpx
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.models import Ward
 from app.services.data_sources import DataTier, source_badge
 from app.services.gemma import gemma
@@ -95,7 +96,7 @@ NORM_CEILINGS = {
     "complaint_density": 20,   # 20+ health complaints/week = worst case
     "metabolism_stress": 30.0, # -30% water_supply delta = worst case
 }
-BENGALURU_SEASONAL_NORM_C = 28.0  # reference baseline for temperature anomaly
+CITY_SEASONAL_NORM_C = settings.city_seasonal_norm_c  # reference baseline for temperature anomaly
 
 # ---------------------------------------------------------------------------
 # In-process cache: { ward_id: { "computed_at": datetime, "data": dict } }
@@ -229,13 +230,13 @@ def _norm(value: float, ceiling: float) -> float:
 
 def _compute_heat_index_norm(temp_c: float | None, humidity: float | None) -> float:
     """
-    Use temperature anomaly above Bengaluru seasonal norm (28°C).
+    Use temperature anomaly above the Belagavi seasonal norm.
     Humidity correction is only applied when the temperature anomaly is already
     positive — high humidity at below-baseline temperatures does not inflate risk.
     """
     if temp_c is None:
         return 0.0
-    anomaly = max(0.0, temp_c - BENGALURU_SEASONAL_NORM_C)
+    anomaly = max(0.0, temp_c - CITY_SEASONAL_NORM_C)
     if anomaly > 0 and humidity and humidity > 40:
         # Simple heat-index bump: each 10% humidity above 40% adds ~0.15°C equivalent.
         # Guard: only when temp is already above baseline so we don't inflate cool+humid days.
@@ -290,7 +291,7 @@ def compute_risk_score(
             },
             "heat_index": {
                 "raw_value":   round(temp_c, 1) if temp_c is not None else None,
-                "anomaly_c":   round(max(0.0, (temp_c or BENGALURU_SEASONAL_NORM_C) - BENGALURU_SEASONAL_NORM_C), 1),
+                "anomaly_c":   round(max(0.0, (temp_c or CITY_SEASONAL_NORM_C) - CITY_SEASONAL_NORM_C), 1),
                 "normalised":  round(heat_norm, 3),
                 "weighted":    weighted["heat_index"],
                 "weight":      WEIGHTS["heat_index"],
@@ -415,8 +416,8 @@ def _is_prompt_echo(text: str) -> bool:
 
 
 _OFFLINE_FALLBACK_MARKERS = (
-    "DystopiaCITY offline mode",
-    "DystopiaCITY is operating in offline mode",
+    "Belagavi CityPulse offline mode",
+    "Belagavi CityPulse is operating in offline mode",
 )
 
 
@@ -598,7 +599,7 @@ async def compute_ward_health(
         wx_source = DataTier.ESTIMATED
         wx_detail = "Weather fetch failed; using ward baseline temperature"
 
-    temp_anomaly = round(max(0.0, temp_c - BENGALURU_SEASONAL_NORM_C), 1)
+    temp_anomaly = round(max(0.0, temp_c - CITY_SEASONAL_NORM_C), 1)
 
     # 2. Mock fetchers (swappable)
     stagnant_rec  = getStagnantWaterReports(ward.id)

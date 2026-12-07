@@ -4,15 +4,18 @@ from app.models import RoadSegment
 from app.services.data_sources import DataTier, source_badge
 from app.services.gemma import gemma
 
+# Sourced black spots — 2019 study using South Traffic Police data, plus
+# reported ROB/NH-48 anchors. Coordinates from Nominatim/Photon OSM lookups
+# (cached in app/data/geocode_cache.json); unresolved anchors omitted.
 REPORTED_BLACK_SPOTS = [
-    {"name": "Silk Board Junction", "lat": 12.9176, "lng": 77.6235},
-    {"name": "Hebbal Flyover", "lat": 13.0358, "lng": 77.5970},
-    {"name": "Mysore Road Satellite Bus Stand", "lat": 12.9506, "lng": 77.5375},
-    {"name": "KR Puram Tin Factory Junction", "lat": 13.0086, "lng": 77.6952},
-    {"name": "Central Silk Board to BTM U-turn Stretch", "lat": 12.9203, "lng": 77.6201},
-    {"name": "Mekhri Circle", "lat": 13.0186, "lng": 77.5855},
-    {"name": "Domlur Flyover Junction", "lat": 12.9600, "lng": 77.6387},
-    {"name": "Anand Rao Circle", "lat": 12.9788, "lng": 77.5727},
+    {"name": "College Road", "lat": 15.83349, "lng": 74.51039},
+    {"name": "Gogte Circle", "lat": 15.84797, "lng": 74.50694},
+    {"name": "Shri Atal Bihari Vajpayee Marg", "lat": 15.84026, "lng": 74.50833},
+    {"name": "Bemco Cross", "lat": 15.81906, "lng": 74.49274},
+    {"name": "Khadarawadi Cross", "lat": 15.81079, "lng": 74.47571},
+    {"name": "Third Gate ROB (Belagavi-Khanapur Road)", "lat": 15.82730, "lng": 74.49958},
+    # TODO: NH-48 stretch near Bedekollamath — locality not resolved in OSM;
+    # add coordinates once geocoded.
 ]
 
 

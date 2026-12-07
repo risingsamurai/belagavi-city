@@ -47,7 +47,7 @@ def _ward_profile(ward_name: str) -> dict:
 
 
 def _seasonal_issue_weights(created_at: datetime) -> dict[str, float]:
-    """Return multipliers per issue type based on month (Bengaluru patterns)."""
+    """Return multipliers per issue type based on month (Belagavi seasonal patterns)."""
     month = created_at.month
     weights = {t: 1.0 for t in COMPLAINT_TYPES}
     # Monsoon: leakage spike (Jun–Sep)

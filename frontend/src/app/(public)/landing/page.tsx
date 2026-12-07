@@ -79,7 +79,7 @@ const pipelineSteps = [
   { number: "03", title: "Module Processing", description: "Route to appropriate city module" },
   { number: "04", title: "ML Scoring", description: "XGBoost/scikit-learn for numeric predictions" },
   { number: "05", title: "Map Visualization", description: "Render results on Mapbox with spatial context" },
-  { number: "06", title: "AI Chat Response", description: "Natural language summary via DystopiaCITY" },
+  { number: "06", title: "AI Chat Response", description: "Natural language summary via Belagavi CityPulse" },
 ];
 
 export default function LandingPage() {
@@ -111,10 +111,10 @@ export default function LandingPage() {
         <div className="flex items-center gap-2">
           <img
             src="/logo-citypulse.png"
-            alt="DystopiaCITY"
+            alt="Belagavi CityPulse"
             className="w-8 h-8 rounded-full object-cover"
           />
-          <span className="font-semibold text-white">DystopiaCITY</span>
+          <span className="font-semibold text-white">Belagavi CityPulse</span>
         </div>
         <Link href="/signin" className="landing-btn nav-btn-signin text-sm">
           Sign In
@@ -128,7 +128,7 @@ export default function LandingPage() {
           Unified intelligence for sustainable cities.
         </h1>
         <p className="mt-6 text-lg text-white/70">
-          DystopiaCITY unifies water distribution, traffic management, and cross-system
+          Belagavi CityPulse unifies water distribution, traffic management, and cross-system
           city metabolism — all reasoning powered by Google Gemma 4.
         </p>
         <button
@@ -327,7 +327,7 @@ export default function LandingPage() {
               Ready to transform your city?
             </h1>
             <p className="cta-subheading">
-              Join municipalities worldwide using DystopiaCITY to build smarter, more sustainable urban systems.
+              Join municipalities worldwide using Belagavi CityPulse to build smarter, more sustainable urban systems.
             </p>
             <div className="cta-buttons-wrapper">
               <Link href="/agent">
@@ -354,7 +354,7 @@ export default function LandingPage() {
           {/* Footer Brand */}
           <div className="footer-brand">
             <div className="footer-brand-row">
-              <span className="footer-brand-text">DystopiaCITY</span>
+              <span className="footer-brand-text">Belagavi CityPulse</span>
             </div>
             <p className="footer-tagline">
               Sustainable City Intelligence
@@ -403,7 +403,7 @@ export default function LandingPage() {
           <div className="footer-divider"></div>
           <div className="footer-bottom-content">
             <p className="footer-copyright">
-              © 2026 DystopiaCITY. All rights reserved.
+              © 2026 Belagavi CityPulse. All rights reserved.
             </p>
             <div className="footer-badges">
               <span className="footer-badge">Powered by Gemma 4</span>

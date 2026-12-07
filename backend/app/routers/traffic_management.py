@@ -16,17 +16,19 @@ from app.services.live_camera import (
 
 router = APIRouter(prefix="/api/traffic-management", tags=["traffic-management"])
 
-# In-memory storage for junction states (in production, use database)
+# Belagavi junction grid — ids match seed/data.py signal_positions and
+# signal_logic.JUNCTION_ADJACENCY. Coordinates geocoded via Nominatim
+# where OSM resolved the anchor; others are approximate city offsets.
 junction_states = {
-    "silk_board": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
-    "marathahalli": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
-    "kr_puram": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
-    "hebbal": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
-    "tin_factory": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
-    "mg_road": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
-    "trinity_circle": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
-    "sarjapur": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
-    "electronic_city_toll": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
+    "college_road": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
+    "gogte_circle": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
+    "chennamma_circle": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
+    "rpd_circle": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
+    "congress_road": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
+    "khanapur_road": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
+    "bemco_cross": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
+    "khadarawadi_cross": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
+    "third_gate": {"vehicle_count": 0, "detections": [], "image_path": None, "timestamp": None},
 }
 
 # Directory to store uploaded images

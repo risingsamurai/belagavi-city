@@ -261,41 +261,41 @@ async def test_multi_tool_walk_safety_query(db, ward_name, monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_rag_retrieves_2022_flood_chunk(db):
-    result = search_civic_knowledge(db, "August 2022 Bengaluru flood TK Halli pumping station")
+async def test_rag_retrieves_monsoon_flood_chunk(db):
+    result = search_civic_knowledge(db, "Belagavi monsoon nallah flooding Tilakwadi")
     assert result["ok"] is True
     sources = [m["source"] for m in result["matches"]]
-    assert any("Aug 2022 flood" in s for s in sources)
+    assert any("monsoon nallah flooding" in s for s in sources)
     top = result["matches"][0]
-    assert "TK Halli" in top["text"] or "flood" in top["text"].lower()
+    assert "nallah" in top["text"].lower() or "flood" in top["text"].lower()
 
     plan = [
         {
             "action": "call_tool",
             "tool": "search_civic_knowledge",
-            "params": {"query": "August 2022 flood TK Halli water pumping station"},
+            "params": {"query": "Belagavi monsoon nallah flooding Tilakwadi water disruption"},
             "reasoning": "Need historical flood facts from civic knowledge.",
         },
         lambda user: {
             "action": "final_answer",
             "text": (
-                "Based on Metabolism historical record: Aug 2022 flood, continuous torrential "
-                "rains submerged the TK Halli water pumping station and suspended clean water "
-                "supply across central Bengaluru."
+                "Based on Metabolism historical record: Belagavi monsoon nallah flooding, "
+                "intense monsoon rain regularly inundates the nallah corridors of Tilakwadi, "
+                "Shastri Nagar and Vadgaon, disrupting local water distribution."
             ),
         },
     ]
 
     out = await run_agent(
         db,
-        "What happened to the TK Halli pumping station in the 2022 flood?",
+        "What happens to water supply during Belagavi monsoon nallah flooding?",
         llm=_scripted_llm(plan),
     )
     assert out["trace"][0]["tool"] == "search_civic_knowledge"
     matches = out["trace"][0]["result"]["matches"]
-    assert any("Aug 2022 flood" in m["source"] for m in matches)
-    assert "Metabolism historical record: Aug 2022 flood" in out["answer"]
-    assert "TK Halli" in out["answer"]
+    assert any("monsoon nallah flooding" in m["source"] for m in matches)
+    assert "Metabolism historical record: Belagavi monsoon nallah flooding" in out["answer"]
+    assert "nallah" in out["answer"]
 
 
 @pytest.mark.asyncio

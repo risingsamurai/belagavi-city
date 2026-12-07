@@ -25,7 +25,7 @@ const initialIssues: WaterIssue[] = [
   },
   {
     id: "issue-102",
-    ward_name: "Rajajinagar",
+    ward_name: "Shahapur",
     type: "supply_disruption",
     description: "Trunk main valve maintenance and pressure calibration.",
     reported_by: "municipality",
@@ -36,7 +36,7 @@ const initialIssues: WaterIssue[] = [
   },
   {
     id: "issue-103",
-    ward_name: "Koramangala",
+    ward_name: "Hanuman Nagar",
     type: "contamination",
     description: "Discoloration reported in residential supply line near 4th Block.",
     reported_by: "citizen",

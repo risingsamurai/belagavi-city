@@ -1,13 +1,17 @@
 import type { CityEvent } from "./types";
 import { getCached, setCache } from "./cache";
+import { CITY } from "@/lib/city";
 
-const CACHE_KEY = "events-bengaluru";
+const CACHE_KEY = `events-${CITY.name.toLowerCase()}`;
 const TTL_MS = 10 * 60 * 1000;
 
+// TOI files Belagavi news under its Hubballi city feed (no dedicated
+// Belagavi feed). Items are filtered to Belagavi-relevant stories.
 const EVENT_FEEDS = [
-  "https://timesofindia.indiatimes.com/rssfeeds/2950623.cms",
-  "https://www.thehindu.com/news/cities/bangalore/feeder/default.rss",
+  "https://timesofindia.indiatimes.com/rssfeeds/3942695.cms",
 ];
+
+const CITY_KEYWORDS = ["belagavi", "belgaum"];
 
 const EVENT_KEYWORDS = [
   "match",
@@ -27,14 +31,14 @@ const EVENT_KEYWORDS = [
 const FALLBACK_EVENTS: CityEvent[] = [
   {
     id: "fallback-1",
-    title: "Weekend market fair at Palace Grounds",
+    title: "Ganesh festival procession — Tilakwadi",
     eventType: "festival",
-    location: "Palace Grounds, Bengaluru",
-    lat: 13.012,
-    lng: 77.592,
+    location: `Tilakwadi, ${CITY.name}`,
+    lat: CITY.centerLatLng.lat,
+    lng: CITY.centerLatLng.lng,
     eventTime: new Date(Date.now() + 2 * 86400000).toISOString(),
-    crowdSize: 12000,
-    affectedRoads: ["Bellary Road", "Outer Ring Road"],
+    crowdSize: 8000,
+    affectedRoads: ["Tilakwadi Main Road", "College Road"],
     predictedSeverity: "high",
     hoursBeforeSurge: 3,
     reasoning: "Curated fallback when RSS feeds are unavailable.",
@@ -58,6 +62,7 @@ function parseRssItems(xml: string, limit = 8): CityEvent[] {
 
     const haystack = `${title} ${description}`.toLowerCase();
     if (!EVENT_KEYWORDS.some((kw) => haystack.includes(kw))) continue;
+    if (!CITY_KEYWORDS.some((kw) => haystack.includes(kw))) continue;
 
     const eventType = inferEventType(haystack);
     items.push({
@@ -65,15 +70,15 @@ function parseRssItems(xml: string, limit = 8): CityEvent[] {
       title: title.slice(0, 180),
       eventType,
       location: inferLocation(haystack),
-      lat: 12.9716,
-      lng: 77.5946,
+      lat: CITY.centerLatLng.lat,
+      lng: CITY.centerLatLng.lng,
       eventTime: pubDate,
       crowdSize: estimateCrowd(eventType),
       affectedRoads: inferRoads(haystack),
       predictedSeverity: inferSeverity(eventType, haystack),
       hoursBeforeSurge: eventType === "roadwork" ? 4 : 2,
       reasoning: description.slice(0, 240) || "Reported in local news/event listings.",
-      source: "Local news RSS (Times of India / The Hindu Bengaluru)",
+      source: `Local news RSS (Times of India / ${CITY.name})`,
       sourceType: "reported",
       fetchedAt: new Date().toISOString(),
       cached: false,
@@ -93,7 +98,7 @@ export async function fetchEvents(limit = 8): Promise<CityEvent[]> {
       try {
         const res = await fetch(feedUrl, {
           signal: AbortSignal.timeout(12_000),
-          headers: { "User-Agent": "DystopiaCITY/1.0" },
+          headers: { "User-Agent": `${CITY.name}-CityPulse/1.0` },
           next: { revalidate: 600 },
         });
         if (!res.ok) continue;
@@ -155,25 +160,56 @@ function inferEventType(text: string): string {
 
 function inferLocation(text: string): string {
   const locations = [
-    "mg road",
-    "koramangala",
-    "whitefield",
-    "electronic city",
-    "marathahalli",
-    "hebbal",
-    "palace grounds",
-    "outer ring road",
+    "tilakwadi",
+    "wadagaon",
+    "shahapur",
+    "mandoli",
+    "mazagaon",
+    "ramteerth",
+    "raghunath",
+    "fourth gate",
+    "chidambar",
+    "jadhav nagar",
+    "hindalga",
+    "anand nagar",
+    "mahantesh",
+    "shivala",
+    "shivaji nagar",
+    "kanabargi",
+    "channamma",
+    "shastri nagar",
+    "udyambag",
+    "vadgaon",
+    "hanuman nagar",
+    "veerbhadra",
+    "maratha colony",
+    "nanawadi",
+    "khasbag",
+    "camp",
+    "angol",
+    "hindwadi",
+    "sambhaji nagar",
+    "keshav nagar",
+    "laxmi nagar",
+    "suvarna soudha",
+    "college road",
+    "khanapur road",
+    "nh-48",
+    "bedekollamath",
   ];
   const hit = locations.find((loc) => text.includes(loc));
-  return hit ? `${hit.replace(/\b\w/g, (c) => c.toUpperCase())}, Bengaluru` : "Bengaluru";
+  return hit
+    ? `${hit.replace(/\b\w/g, (c) => c.toUpperCase())}, ${CITY.name}`
+    : CITY.name;
 }
 
 function inferRoads(text: string): string[] {
   const roads: string[] = [];
-  if (text.includes("outer ring") || text.includes("orr")) roads.push("Outer Ring Road");
-  if (text.includes("mg road")) roads.push("MG Road");
-  if (text.includes("bellary")) roads.push("Bellary Road");
-  if (text.includes("airport road")) roads.push("Old Airport Road");
+  if (text.includes("nh-48") || text.includes("national highway")) roads.push("NH-48");
+  if (text.includes("college road")) roads.push("College Road");
+  if (text.includes("khanapur")) roads.push("Belagavi-Khanapur Road");
+  if (text.includes("mandoli")) roads.push("Mandoli Road");
+  if (text.includes("yellur")) roads.push("Yellur Road");
   return roads;
 }
 

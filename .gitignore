@@ -26,3 +26,6 @@ static_*.jpg
 test_cam.jpg
 backend/app/static/*.jpg
 backend/uploads/
+
+# Belagavi runtime db
+backend/belagavi_citypulse.db

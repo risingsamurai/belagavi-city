@@ -141,7 +141,7 @@ function PayBillPanel({
         key: orderData.keyId,
         amount: orderData.amount,
         currency: orderData.currency,
-        name: "BWSSB Water Utility",
+        name: "KUWS&DB Water Utility",
         description: `Water Bill Payment — ${account.accountNumber}`,
         order_id: orderData.orderId,
         handler: async function (response: {
@@ -331,7 +331,7 @@ export default function CitizenDashboardPage() {
   const [wardSchedule, setWardSchedule] = useState<WaterSchedule | null>(null);
 
   const normalizeWardName = (zone: string) =>
-    zone.replace(/shivajinagar/i, "Shivaji Nagar").replace(/malleswaram/i, "Malleshwaram");
+    zone.replace(/shivajinagar/i, "Shivaji Nagar").replace(/malleswaram/i, "Shahapur");
 
   const formatLitres = (value: number | undefined) =>
     value == null ? "—" : Math.round(value).toLocaleString("en-IN");
@@ -501,7 +501,7 @@ export default function CitizenDashboardPage() {
               </span>
             </div>
             <p className="text-slate-400 text-sm mt-1">
-              BWSSB Citizen Portal — Water Schedules, Disruption Feed &amp; Bill Payments
+              KUWS&DB Citizen Portal — Water Schedules, Disruption Feed &amp; Bill Payments
             </p>
           </div>
           <div className="flex gap-2">

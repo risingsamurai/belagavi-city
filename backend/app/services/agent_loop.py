@@ -36,7 +36,7 @@ AGENT_FINAL_TIMEOUT_SEC = 45.0
 # Flip to True only for before-fix baseline runs that must use narrative budgets.
 USE_LEGACY_NARRATIVE_BUDGETS = False
 
-AGENT_SYSTEM_PROMPT = """You are the DystopiaCITY Civic Agent — a municipal function-calling agent.
+AGENT_SYSTEM_PROMPT = """You are the Belagavi CityPulse Civic Agent — a municipal function-calling agent.
 
 You MUST respond with ONLY a single JSON object (no markdown fences, no prose outside JSON) in one of these forms:
 
@@ -146,7 +146,7 @@ async def run_agent(
     # 1. Traffic Department check
     traffic_keywords = [
         "adjust signal", "adjusting signal", "signal timing", "change light",
-        "override signal", "camera feed", "raw camera", "live camera", "dystopia view",
+        "override signal", "camera feed", "raw camera", "live camera", "junction view",
         "junction x", "cross-traffic optimization", "signal duration"
     ]
     needs_traffic = any(k in msg_lower for k in traffic_keywords)

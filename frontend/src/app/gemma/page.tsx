@@ -11,7 +11,7 @@ export default function GemmaPage() {
         <div className="space-y-2 text-center">
           <div className="flex items-center justify-center gap-2">
             <Sparkles className="w-6 h-6 text-blue-400" />
-            <h1 className="text-3xl font-bold text-foreground">DystopiaCITY</h1>
+            <h1 className="text-3xl font-bold text-foreground">Belagavi CityPulse</h1>
           </div>
           <p className="text-slate-400">
             Powered by Gemma LLM — Ask questions about your city
@@ -25,11 +25,11 @@ export default function GemmaPage() {
               General Assistant
             </h2>
             <p className="text-sm text-slate-400 mb-3">
-              Chat with DystopiaCITY for general city insights and information.
+              Chat with Belagavi CityPulse for general city insights and information.
             </p>
           </div>
           <GemmaChat
-            systemPrompt="You are DystopiaCITY, a municipal intelligence assistant for sustainable cities. Answer questions concisely and helpfully using available city data."
+            systemPrompt="You are Ask Belagavi, the municipal intelligence assistant for Belagavi, Karnataka. Water authority: KUWS&DB (operated by L&T for BCC); bulk source Hidkal Dam; buses NWKRTC. Answer questions concisely and helpfully using available city data."
             placeholder="Ask about city services, traffic, water supply, or any municipal topic..."
           />
         </div>
@@ -45,7 +45,7 @@ export default function GemmaPage() {
             </p>
           </div>
           <GemmaChat
-            systemPrompt="You are DystopiaCITY's Water Module assistant. Focus on water supply schedules, leakage detection, demand prediction, and water conservation strategies. Be concise and actionable."
+            systemPrompt="You are Ask Belagavi's Water Module assistant for KUWS&DB/BCC in Belagavi. Focus on water supply schedules, leakage detection, demand prediction, and water conservation strategies. Be concise and actionable."
             placeholder="Ask about water supply, schedules, or conservation..."
           />
         </div>
@@ -61,7 +61,7 @@ export default function GemmaPage() {
             </p>
           </div>
           <GemmaChat
-            systemPrompt="You are DystopiaCITY's Traffic Module assistant. Provide insights on traffic patterns, congestion, signal optimization, and travel recommendations. Focus on practical solutions."
+            systemPrompt="You are Ask Belagavi's Traffic Module assistant for Belagavi. Provide insights on traffic patterns, congestion, signal optimization, and travel recommendations. Focus on practical solutions."
             placeholder="Ask about traffic, congestion, or routing..."
           />
         </div>

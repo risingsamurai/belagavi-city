@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import mapboxgl from "mapbox-gl";
+import { CITY } from "@/lib/city";
 
 const LeafletMap = dynamic(() => import("./LeafletMap"), { ssr: false });
 
@@ -73,7 +74,7 @@ export default function MapboxMap(props: MapboxMapProps) {
 }
 
 function MapboxMapInner({
-  center = [77.5946, 12.9716],
+  center = CITY.center,
   zoom = 11,
   markers = [],
   lines = [],

@@ -76,9 +76,9 @@ export async function POST(req: NextRequest) {
       });
 
       const info = await transporter.sendMail({
-        from: `"DystopiaCITY Water" <${gmailUser}>`,
+        from: `"Belagavi CityPulse Water" <${gmailUser}>`,
         to: NOTIFICATION_RECIPIENTS,
-        subject: `DystopiaCITY Water Announcement — ${area}`,
+        subject: `Belagavi CityPulse Water Announcement — ${area}`,
         html: buildEmailHtml({ area, message, sentAt: now }),
       });
 
@@ -134,9 +134,9 @@ function buildEmailHtml({
       <div style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); padding: 20px 28px;">
         <div style="display: flex; align-items: center; gap: 8px;">
           <span style="font-size: 22px;">💧</span>
-          <h1 style="margin: 0; font-size: 18px; font-weight: 700; color: #000;">BWSSB Water Announcement</h1>
+          <h1 style="margin: 0; font-size: 18px; font-weight: 700; color: #000;">KUWS&DB Water Announcement</h1>
         </div>
-        <p style="margin: 4px 0 0; font-size: 12px; color: rgba(0,0,0,0.65);">DystopiaCITY — Municipality Portal</p>
+        <p style="margin: 4px 0 0; font-size: 12px; color: rgba(0,0,0,0.65);">Belagavi CityPulse — Municipality Portal</p>
       </div>
 
       <div style="padding: 28px;">
@@ -152,7 +152,7 @@ function buildEmailHtml({
         <hr style="border: none; border-top: 1px solid #1e293b; margin: 16px 0;" />
 
         <p style="font-size: 12px; color: #64748b; margin: 0;">
-          Sent by Municipality Staff via DystopiaCITY · ${sentAt}<br/>
+          Sent by Municipality Staff via Belagavi CityPulse · ${sentAt}<br/>
           <em>This is an automated notification from the water distribution management system.</em>
         </p>
       </div>

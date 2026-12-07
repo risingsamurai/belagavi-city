@@ -5,6 +5,7 @@ import { MapContainer, TileLayer, Marker, Popup, Polygon, Polyline, CircleMarker
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { MapLine, MapMarker, MapPolygon, MapLegendItem } from "./MapboxMap";
+import { CITY } from "@/lib/city";
 
 // Fix default marker icons in Next.js
 const defaultIcon = L.icon({
@@ -36,7 +37,7 @@ interface LeafletMapProps {
 }
 
 export default function LeafletMap({
-  center = [77.5946, 12.9716],
+  center = CITY.center,
   zoom = 11,
   markers = [],
   lines = [],

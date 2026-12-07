@@ -49,12 +49,13 @@ CASCADE_COEFFICIENTS = {
         # estimated 8% drop in AQI from idling vehicles in traffic diversions
         "air_quality_drop_idling": (0.08, "estimated 8% drop in AQI from idling vehicles in traffic diversions"),
     },
-    "bengaluru_flood_aug2022": {
-        # reflects disabling of TK Halli pump station supplying ~50% of municipal water reserves, based on Aug 2022 news reports
-        "water_pumping_failure_pct": (0.50, "reflects disabling of TK Halli pump station supplying ~50% of municipal water reserves, based on Aug 2022 news reports"),
-        # approx 65% reduction in road network flow capacity across Outer Ring Road tech corridors, generalized from congestion maps
-        "traffic_submergence_congestion_increase": (0.65, "approx 65% reduction in road network flow capacity across Outer Ring Road tech corridors, generalized from congestion maps"),
-        # assumes localized power substations tripped or isolated for safety, reducing total grid consumption during storm peak
+    "monsoon_nallah_flood": {
+        # models disruption of KUWS&DB/Hidkal-fed distribution in low-lying wards
+        # (Tilakwadi, Shastri Nagar, Vadgaon nallah corridors) during monsoon
+        "water_pumping_failure_pct": (0.50, "models inundation of distribution infrastructure in nallah corridors (Tilakwadi, Shastri Nagar, Vadgaon) cutting roughly half of local supply — recurring monsoon pattern, coefficient is a scenario assumption"),
+        # approx 65% reduction in road network flow capacity on College Road / NH-48 corridors, generalized from flood reports
+        "traffic_submergence_congestion_increase": (0.65, "approx 65% reduction in road network flow capacity on College Road and NH-48 corridors during nallah flooding, generalized from monsoon reports"),
+        # assumes localized substation trips for safety during storm peaks
         "grid_outage_load_drop": (-0.15, "assumes localized power substations tripped or isolated for safety, reducing total grid consumption during storm peak"),
     }
 }
@@ -80,11 +81,11 @@ INTERVENTIONS = {
         # routes arterial traffic to pre-planned detour grids to reduce localized delays
         {"name": "Establish pre-planned traffic transit diversions", "effect": {"traffic_congestion_increase_detours": -0.3}},
     ],
-    "bengaluru_flood_aug2022": [
-        # emergency dewatering teams clear submerged arterial subways and recover transformers
+    "monsoon_nallah_flood": [
+        # emergency dewatering of nallah corridors and rapid transformer recovery
         {"name": "Deploy heavy-duty dewatering pump crews", "effect": {"traffic_submergence_congestion_increase": -0.20, "grid_outage_load_drop": 0.05}},
-        # coordinates private tankers with priority wards to bypass TK Halli pipeline failures
-        {"name": "Establish emergency private water tanker corridors", "effect": {"water_pumping_failure_pct": -0.15}},
+        # coordinates private tankers with priority wards to bypass flooded lines
+        {"name": "Establish emergency water tanker corridors", "effect": {"water_pumping_failure_pct": -0.15}},
     ]
 }
 
@@ -434,7 +435,7 @@ def run_cascade_calc(event_type: str, magnitude: float, wards: list, predictions
             "source_note": "No historical cross-domain link established for short-term events"
         })
 
-    elif event_type == "bengaluru_flood_aug2022":
+    elif event_type == "monsoon_nallah_flood":
         rain_duration_days = magnitude
         
         # 1. Pumping station disabled (Water drop)
@@ -444,7 +445,7 @@ def run_cascade_calc(event_type: str, magnitude: float, wards: list, predictions
         steps.append({
             "step": 1,
             "node": "water",
-            "action": f"Flooding disabled key pumping infrastructure (TK Halli pump station), leading to a {water_drop_factor*100:.1f}% clean water supply pressure drop in central and eastern zones.",
+            "action": f"Flooding inundated distribution infrastructure in nallah corridors (Tilakwadi, Shastri Nagar, Vadgaon), leading to a {water_drop_factor*100:.1f}% clean water supply pressure drop in affected zones.",
             "coeff_used": "water_pumping_failure_pct",
             "coeff_value": base_water_coeff,
             "source_note": coeffs["water_pumping_failure_pct"][1]
@@ -457,7 +458,7 @@ def run_cascade_calc(event_type: str, magnitude: float, wards: list, predictions
         steps.append({
             "step": 2,
             "node": "traffic",
-            "action": f"Massive waterlogging across tech corridors (Submergence of ORR, Bellandur, Marathahalli) caused a {traffic_increase_factor*100:.1f}% reduction in road flow capacity.",
+            "action": f"Massive waterlogging across low-lying corridors (Tilakwadi, Shastri Nagar, Vadgaon nallahs; NH-48 approach) caused a {traffic_increase_factor*100:.1f}% reduction in road flow capacity.",
             "coeff_used": "traffic_submergence_congestion_increase",
             "coeff_value": base_traffic_coeff,
             "source_note": coeffs["traffic_submergence_congestion_increase"][1]
@@ -557,7 +558,7 @@ async def run_stress_test(db: Session, event_type: str, interventions: list = No
         "festival": 1.0,
         "pipe_burst": 1.0,
         "protest": 1.0,
-        "bengaluru_flood_aug2022": 2.0,
+        "monsoon_nallah_flood": 2.0,
     }
     mag = magnitudes.get(event_type, 1.0)
 
@@ -590,19 +591,21 @@ async def run_stress_test(db: Session, event_type: str, interventions: list = No
     historical_val = None
     if event_type == "heatwave":
         historical_val = {
-            "title": "April 2024 Bengaluru Heatwave & Water Crisis",
-            "date": "April 2024",
-            "description": "Bengaluru recorded rare temperatures breaching 38.5??C, triggering a massive water crisis where about half of the city's 12,000+ public borewells dried up. Rapidly expanding peripheral areas had extreme scarcity and high reliance on private water tankers. Power grids in Karnataka experienced peak demand due to residential air conditioning loads.",
-            "source_url": "https://www.thehindu.com/news/cities/bangalore/bengaluru-records-second-hottest-day-in-15-years/article68117769.ece",
-            "model_comparison": f"At 38.5??C, our model predicts a grid load spike to {res['vitals_after']['energy_load']}% and water pressure reduction down to {res['vitals_after']['water_pressure']}%. Historically, this matched the 50% dried borewells and the extreme surge in emergency tanker traffic."
+            "title": "Belagavi summer water-stress pattern (modeled analogue)",
+            "date": "Recurring — peak summer (Apr–Jun)",
+            "description": "SIMULATED analogue: Belagavi's intermittent-supply wards routinely face summer shortage stress as Hidkal-fed demand rises and twice-weekly schedules tighten. Peripheral wards see heavy reliance on private water tankers and borewells. This entry models that recurring pattern — it is not a single dated historical event.",
+            "source_url": None,
+            "simulated": True,
+            "model_comparison": f"At peak summer load our model predicts a grid load spike to {res['vitals_after']['energy_load']}% and water pressure reduction down to {res['vitals_after']['water_pressure']}%, consistent with the tanker-demand surges reported anecdotally each summer."
         }
-    elif event_type == "bengaluru_flood_aug2022":
+    elif event_type == "monsoon_nallah_flood":
         historical_val = {
-            "title": "August 2022 Bengaluru Flooding Disaster",
-            "date": "August 29-30, 2022",
-            "description": "Continuous torrential rains, representing the 3rd heaviest daily rainfall recorded in city history, completely submerged the TK Halli water pumping station. Clean water supply was suspended across central Bengaluru for multiple days. In the eastern IT corridors (ORR, Bellandur, Marathahalli), roads turned to lakes, prompting companies to mandate remote work, while localized safety-related power blackouts occurred.",
-            "source_url": "https://www.thehindu.com/news/cities/bangalore/bengaluru-floods-schools-offices-closed-wfh-advisory-issued/article65851433.ece",
-            "model_comparison": f"During the flood, our model simulates a {res['vitals_after']['water_pressure']:.1f}% water pressure and a severe {res['vitals_after']['traffic_flow']:.1f}% traffic flow drop. Historically, this corresponds to the TK Halli pump shutdowns and extreme Outer Ring Road gridlock."
+            "title": "Belagavi monsoon nallah flooding — recurring pattern",
+            "date": "Recurring — monsoon (Jun–Sep)",
+            "description": "REPORTED pattern: intense monsoon rain regularly inundates the nallah corridors of Tilakwadi, Shastri Nagar and Vadgaon, waterlogging College Road and NH-48 approaches and disrupting local water distribution. This entry models that recurring pattern — it is not a single dated historical event.",
+            "source_url": None,
+            "simulated": False,
+            "model_comparison": f"During sustained monsoon flooding our model simulates a {res['vitals_after']['water_pressure']:.1f}% water pressure and a severe {res['vitals_after']['traffic_flow']:.1f}% traffic flow drop, matching the disruption pattern reported for the nallah corridors."
         }
 
     return {
@@ -718,7 +721,7 @@ def get_causal_graph(scenario: str) -> dict:
                 "justification": desc
             })
             
-    elif scenario == "bengaluru_flood_aug2022":
+    elif scenario == "monsoon_nallah_flood":
         edges.append({
             "source": "traffic_congestion",
             "target": "complaints",
@@ -811,7 +814,7 @@ def get_implied_magnitude(scenario: str, node_id: str, delta_pct: float) -> floa
             scale = 0.0
         return max(0.0, scale)
 
-    elif scenario == "bengaluru_flood_aug2022":
+    elif scenario == "monsoon_nallah_flood":
         # days = magnitude
         if node_id == "water_supply":
             # water_change_pct = -days * 50.0

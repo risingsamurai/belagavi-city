@@ -1,6 +1,7 @@
 import { getCached, setCache } from "./cache";
+import { CITY } from "@/lib/city";
 
-const CACHE_KEY = "water-news-bangalore";
+const CACHE_KEY = `water-news-${CITY.name.toLowerCase()}`;
 const TTL_MS = 20 * 60 * 1000; // 20 minutes
 
 export type WaterNewsCategory =
@@ -28,24 +29,24 @@ interface FetchedWaterNews {
 }
 
 // ---------------------------------------------------------------------------
-// Target sources — all publicly accessible pages covering Bangalore water
+// Target sources — publicly accessible pages covering Belagavi water supply
 // ---------------------------------------------------------------------------
 const SOURCES: { label: string; url: string }[] = [
   {
-    label: "BWSSB Official",
-    url: "https://bwssb.gov.in/",
+    label: "KUWS&DB Official",
+    url: "https://kuwsdb.karnataka.gov.in/",
   },
   {
-    label: "Times of India — BWSSB",
-    url: "https://timesofindia.indiatimes.com/topic/bwssb",
+    label: "Times of India — Belagavi",
+    url: "https://timesofindia.indiatimes.com/topic/belagavi",
   },
   {
-    label: "Deccan Herald — BWSSB",
-    url: "https://www.deccanherald.com/tag/bwssb",
+    label: "Deccan Herald — Belagavi",
+    url: "https://www.deccanherald.com/tag/belagavi",
   },
   {
-    label: "Bangalore Mirror — Water Supply",
-    url: "https://bangaloremirror.indiatimes.com/topic/bangalore-water-supply",
+    label: "Vijaya Karnataka — Belagavi",
+    url: "https://vijaykarnataka.com/tags/belagavi",
   },
 ];
 
@@ -150,7 +151,11 @@ function parseJinaText(
     const blockLower = block.toLowerCase();
     const waterKeywords = [
       "water",
-      "bwssb",
+      "kuwsdb",
+      "bcc",
+      "belagavi",
+      "belgaum",
+      "hidkal",
       "supply",
       "pipeline",
       "reservoir",
@@ -160,7 +165,6 @@ function parseJinaText(
       "bore",
       "tap",
       "drinking",
-      "krs",
     ];
     if (!waterKeywords.some((kw) => blockLower.includes(kw))) continue;
 
@@ -192,29 +196,29 @@ function parseJinaText(
 // ---------------------------------------------------------------------------
 const FALLBACK_ITEMS: WaterNewsItem[] = [
   {
-    title: "BWSSB announces scheduled maintenance — Rajajinagar zone",
+    title: "KUWS&DB announces scheduled maintenance — Tilakwadi zone",
     summary:
-      "BWSSB will carry out maintenance work on the trunk main. Water supply will be affected in Rajajinagar, Malleswaram, and Yeshwanthpur from 06:00 to 18:00 hrs.",
-    source: "BWSSB (cached fallback)",
-    url: "https://bwssb.gov.in/",
+      "KUWS&DB will carry out maintenance work on the distribution main. Water supply will be affected in Tilakwadi, Shahapur, and Shastri Nagar from 06:00 to 18:00 hrs.",
+    source: "KUWS&DB (cached fallback)",
+    url: "https://kuwsdb.karnataka.gov.in/",
     category: "supply-cut",
     scrapedAt: new Date(0).toISOString(),
   },
   {
-    title: "Leakage reported near Koramangala water main",
+    title: "Leakage reported near Vadgaon water main",
     summary:
-      "A major pipeline burst was reported near the 80 Feet Road junction in Koramangala. BWSSB teams have been dispatched for emergency repairs.",
-    source: "BWSSB (cached fallback)",
-    url: "https://bwssb.gov.in/",
+      "A pipeline burst was reported on the Vadgaon distribution line. BCC teams have been dispatched for emergency repairs.",
+    source: "KUWS&DB (cached fallback)",
+    url: "https://kuwsdb.karnataka.gov.in/",
     category: "leakage",
     scrapedAt: new Date(0).toISOString(),
   },
   {
-    title: "KRS reservoir levels continue to rise amid monsoon inflows",
+    title: "Hidkal reservoir levels monitored amid monsoon inflows",
     summary:
-      "Krishna Raja Sagar reservoir recorded increasing inflow due to heavy rainfall in the Cauvery basin. BWSSB confirms adequate supply for Bengaluru for the next 30 days.",
+      "Hidkal Dam recorded increasing inflow due to rainfall in the Ghataprabha basin. KUWS&DB confirms adequate bulk supply for Belagavi for the next 30 days.",
     source: "Deccan Herald (cached fallback)",
-    url: "https://www.deccanherald.com/tag/bwssb",
+    url: "https://www.deccanherald.com/tag/belagavi",
     category: "general-notice",
     scrapedAt: new Date(0).toISOString(),
   },

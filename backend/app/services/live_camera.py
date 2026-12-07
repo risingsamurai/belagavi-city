@@ -14,7 +14,10 @@ from app.services.vision import analyze_frame
 
 logger = logging.getLogger(__name__)
 
-# Six fixed Caltrans D8 I-10 cameras — all slugs verified via cctvStatusD08.txt.
+# Stand-in camera feeds: six public Caltrans D8 I-10 highway cameras in
+# California, USA. Belagavi has no publicly accessible live traffic-camera
+# API, so these are used ONLY to demonstrate the vision pipeline and are
+# explicitly labeled as stand-in data everywhere they surface.
 # Junction A (upper): camera_1, camera_2, camera_3  |  Junction B (lower): camera_4, camera_5, camera_6
 LIVE_CAMERAS: dict[str, dict[str, str]] = {
     # ── Junction A ─────────────────────────────────────────────────────────────
@@ -22,21 +25,21 @@ LIVE_CAMERAS: dict[str, dict[str, str]] = {
         "road": "camera_1",
         "label": "Camera 1 · I-10 Archibald",
         "slug": "i1011woarchibaldave",
-        "source": "Caltrans D8 - I-10 w/o Archibald Ave, Ontario, California",
+        "source": "STAND-IN FEED — Caltrans D8 I-10 w/o Archibald Ave, Ontario, California (not Belagavi)",
         "image_file": "live_camera_1.jpg",
     },
     "camera_2": {
         "road": "camera_2",
         "label": "Camera 2 · I-10 Haven",
         "slug": "i1012westofhaven",
-        "source": "Caltrans D8 - I-10 west of Haven Ave, Ontario, California",
+        "source": "STAND-IN FEED — Caltrans D8 I-10 west of Haven Ave, Ontario, California (not Belagavi)",
         "image_file": "live_camera_2.jpg",
     },
     "camera_3": {
         "road": "camera_3",
         "label": "Camera 3 · I-10 Cherry Overcross",
         "slug": "i1019westsidecherryovercross",
-        "source": "Caltrans D8 - I-10 West Side Cherry Overcross, Fontana, California",
+        "source": "STAND-IN FEED — Caltrans D8 I-10 West Side Cherry Overcross, Fontana, California (not Belagavi)",
         "image_file": "live_camera_3.jpg",
     },
     # ── Junction B ─────────────────────────────────────────────────────────────
@@ -44,21 +47,21 @@ LIVE_CAMERAS: dict[str, dict[str, str]] = {
         "road": "camera_4",
         "label": "Camera 4 · I-10 Benson",
         "slug": "i1004bensonavenue",
-        "source": "Caltrans D8 - I-10 Benson Ave, Montclair, California",
+        "source": "STAND-IN FEED — Caltrans D8 I-10 Benson Ave, Montclair, California (not Belagavi)",
         "image_file": "live_camera_4.jpg",
     },
     "camera_5": {
         "road": "camera_5",
         "label": "Camera 5 · I-10 Vineyard E",
         "slug": "i1010eastofvineyard",
-        "source": "Caltrans D8 - I-10 east of Vineyard Ave, Ontario, California",
+        "source": "STAND-IN FEED — Caltrans D8 I-10 east of Vineyard Ave, Ontario, California (not Belagavi)",
         "image_file": "live_camera_5.jpg",
     },
     "camera_6": {
         "road": "camera_6",
         "label": "Camera 6 · I-10 Mountain E",
         "slug": "i1005eastofmountainavenue",
-        "source": "Caltrans D8 - I-10 east of Mountain Ave, Ontario, California",
+        "source": "STAND-IN FEED — Caltrans D8 I-10 east of Mountain Ave, Ontario, California (not Belagavi)",
         "image_file": "live_camera_6.jpg",
     },
 }
@@ -66,7 +69,7 @@ LIVE_CAMERAS: dict[str, dict[str, str]] = {
 # Primary camera for legacy /live-camera endpoint.
 PRIMARY_CAMERA_ID = "camera_1"
 
-_request_headers = {"User-Agent": "DystopiaCITY-CommandSignal/1.0 (+local demo)"}
+_request_headers = {"User-Agent": "BelagaviCityPulse/1.0 (civic demo)"}
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
@@ -81,6 +84,7 @@ def _default_camera_state(camera_id: str) -> dict[str, Any]:
         "road": cam["road"],
         "label": cam["label"],
         "camera_source": cam["source"],
+        "stand_in": True,
         "vehicle_count": 0,
         "person_count": 0,
         "detections": [],

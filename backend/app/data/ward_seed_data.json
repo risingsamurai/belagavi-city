@@ -1,1928 +1,2158 @@
 {
-  "_note": "2011 BBMP ward census baselines. Sources: BBMP ward delimitation documents, opencity.in BBMP ward dataset, and ward Wikipedia pages. Projected forward at seed time \u2014 not live official data.",
-  "census_base_year": 2011,
-  "annual_growth_rate": 0.021,
-  "household_divisor": 4.7,
+  "_note": "Belagavi BCC ward baselines. Ward-locality grouping is SPATIAL and approximate (official BCC ward map unavailable). Populations are simulated estimates (~600k total), not census data. Locality coords from Nominatim/Photon OSM lookups, cached in geocode_cache.json.",
+  "census_base_year": null,
+  "annual_growth_rate": 0.025,
+  "household_divisor": 4.0,
   "wards": [
     {
-      "name": "Shivaji Nagar",
-      "population_2011": 61203,
-      "area_sq_km": 2.8,
-      "lat": 12.9835,
-      "lng": 77.608,
-      "zone": "Central",
-      "complaint_weight": 1.4,
-      "leakage_weight": 1.6,
-      "polygon": [
-        [
-          77.596,
-          12.971499999999999
-        ],
-        [
-          77.62,
-          12.971499999999999
-        ],
-        [
-          77.62,
-          12.9955
-        ],
-        [
-          77.596,
-          12.9955
-        ],
-        [
-          77.596,
-          12.971499999999999
-        ]
-      ]
-    },
-    {
-      "name": "Koramangala",
-      "population_2011": 55124,
-      "area_sq_km": 3.1,
-      "lat": 12.9352,
-      "lng": 77.6245,
-      "zone": "South-East",
-      "complaint_weight": 1.2,
-      "leakage_weight": 1.1,
-      "polygon": [
-        [
-          77.6125,
-          12.9232
-        ],
-        [
-          77.6365,
-          12.9232
-        ],
-        [
-          77.6365,
-          12.9472
-        ],
-        [
-          77.6125,
-          12.9472
-        ],
-        [
-          77.6125,
-          12.9232
-        ]
-      ]
-    },
-    {
-      "name": "Indiranagar",
-      "population_2011": 48932,
-      "area_sq_km": 2.5,
-      "lat": 12.9784,
-      "lng": 77.6408,
-      "zone": "East",
-      "complaint_weight": 1.0,
-      "leakage_weight": 1.0,
-      "polygon": [
-        [
-          77.6288,
-          12.9664
-        ],
-        [
-          77.6528,
-          12.9664
-        ],
-        [
-          77.6528,
-          12.990400000000001
-        ],
-        [
-          77.6288,
-          12.990400000000001
-        ],
-        [
-          77.6288,
-          12.9664
-        ]
-      ]
-    },
-    {
-      "name": "Whitefield",
-      "population_2011": 42156,
-      "area_sq_km": 4.2,
-      "lat": 12.9698,
-      "lng": 77.7499,
-      "zone": "East",
-      "complaint_weight": 1.3,
-      "leakage_weight": 1.2,
-      "polygon": [
-        [
-          77.7379,
-          12.957799999999999
-        ],
-        [
-          77.7619,
-          12.957799999999999
-        ],
-        [
-          77.7619,
-          12.9818
-        ],
-        [
-          77.7379,
-          12.9818
-        ],
-        [
-          77.7379,
-          12.957799999999999
-        ]
-      ]
-    },
-    {
-      "name": "Jayanagar",
-      "population_2011": 58932,
-      "area_sq_km": 3.4,
-      "lat": 12.925,
-      "lng": 77.5938,
-      "zone": "South",
-      "complaint_weight": 1.0,
-      "leakage_weight": 1.0,
-      "polygon": [
-        [
-          77.5818,
-          12.913
-        ],
-        [
-          77.6058,
-          12.913
-        ],
-        [
-          77.6058,
-          12.937000000000001
-        ],
-        [
-          77.5818,
-          12.937000000000001
-        ],
-        [
-          77.5818,
-          12.913
-        ]
-      ]
-    },
-    {
-      "name": "Malleshwaram",
-      "population_2011": 48752,
-      "area_sq_km": 2.3,
-      "lat": 12.998,
-      "lng": 77.57,
-      "zone": "North-West",
-      "complaint_weight": 0.9,
-      "leakage_weight": 0.9,
-      "polygon": [
-        [
-          77.55799999999999,
-          12.985999999999999
-        ],
-        [
-          77.582,
-          12.985999999999999
-        ],
-        [
-          77.582,
-          13.01
-        ],
-        [
-          77.55799999999999,
-          13.01
-        ],
-        [
-          77.55799999999999,
-          12.985999999999999
-        ]
-      ]
-    },
-    {
-      "name": "Rajajinagar",
-      "population_2011": 62415,
-      "area_sq_km": 3.0,
-      "lat": 12.991,
-      "lng": 77.552,
-      "zone": "West",
-      "complaint_weight": 1.1,
-      "leakage_weight": 1.2,
-      "polygon": [
-        [
-          77.54,
-          12.979
-        ],
-        [
-          77.56400000000001,
-          12.979
-        ],
-        [
-          77.56400000000001,
-          13.003
-        ],
-        [
-          77.54,
-          13.003
-        ],
-        [
-          77.54,
-          12.979
-        ]
-      ]
-    },
-    {
-      "name": "BTM Layout",
-      "population_2011": 67234,
-      "area_sq_km": 3.6,
-      "lat": 12.9166,
-      "lng": 77.6101,
-      "zone": "South",
-      "complaint_weight": 1.5,
-      "leakage_weight": 1.4,
-      "polygon": [
-        [
-          77.5981,
-          12.9046
-        ],
-        [
-          77.6221,
-          12.9046
-        ],
-        [
-          77.6221,
-          12.928600000000001
-        ],
-        [
-          77.5981,
-          12.928600000000001
-        ],
-        [
-          77.5981,
-          12.9046
-        ]
-      ]
-    },
-    {
-      "name": "Hebbal",
-      "population_2011": 45821,
-      "area_sq_km": 3.8,
-      "lat": 13.0358,
-      "lng": 77.597,
-      "zone": "North",
-      "complaint_weight": 1.2,
-      "leakage_weight": 1.1,
-      "polygon": [
-        [
-          77.585,
-          13.0238
-        ],
-        [
-          77.609,
-          13.0238
-        ],
-        [
-          77.609,
-          13.0478
-        ],
-        [
-          77.585,
-          13.0478
-        ],
-        [
-          77.585,
-          13.0238
-        ]
-      ]
-    },
-    {
-      "name": "Yelahanka",
-      "population_2011": 39102,
-      "area_sq_km": 5.1,
-      "lat": 13.1007,
-      "lng": 77.5963,
-      "zone": "North",
-      "complaint_weight": 1.1,
-      "leakage_weight": 1.0,
-      "polygon": [
-        [
-          77.5843,
-          13.0887
-        ],
-        [
-          77.6083,
-          13.0887
-        ],
-        [
-          77.6083,
-          13.1127
-        ],
-        [
-          77.5843,
-          13.1127
-        ],
-        [
-          77.5843,
-          13.0887
-        ]
-      ]
-    },
-    {
-      "name": "Electronic City",
-      "population_2011": 38245,
-      "area_sq_km": 6.2,
-      "lat": 12.8456,
-      "lng": 77.6603,
-      "zone": "South-East",
-      "complaint_weight": 1.3,
-      "leakage_weight": 1.1,
-      "polygon": [
-        [
-          77.6483,
-          12.833599999999999
-        ],
-        [
-          77.6723,
-          12.833599999999999
-        ],
-        [
-          77.6723,
-          12.8576
-        ],
-        [
-          77.6483,
-          12.8576
-        ],
-        [
-          77.6483,
-          12.833599999999999
-        ]
-      ]
-    },
-    {
-      "name": "Marathahalli",
-      "population_2011": 51342,
-      "area_sq_km": 4.5,
-      "lat": 12.9591,
-      "lng": 77.6974,
-      "zone": "East",
-      "complaint_weight": 1.4,
-      "leakage_weight": 1.3,
-      "polygon": [
-        [
-          77.6854,
-          12.947099999999999
-        ],
-        [
-          77.7094,
-          12.947099999999999
-        ],
-        [
-          77.7094,
-          12.9711
-        ],
-        [
-          77.6854,
-          12.9711
-        ],
-        [
-          77.6854,
-          12.947099999999999
-        ]
-      ]
-    },
-    {
-      "name": "Banashankari",
-      "population_2011": 63421,
-      "area_sq_km": 3.9,
-      "lat": 12.9255,
-      "lng": 77.5468,
-      "zone": "South",
-      "complaint_weight": 1.2,
-      "leakage_weight": 1.2,
-      "polygon": [
-        [
-          77.5348,
-          12.913499999999999
-        ],
-        [
-          77.5588,
-          12.913499999999999
-        ],
-        [
-          77.5588,
-          12.9375
-        ],
-        [
-          77.5348,
-          12.9375
-        ],
-        [
-          77.5348,
-          12.913499999999999
-        ]
-      ]
-    },
-    {
-      "name": "Vijayanagar",
-      "population_2011": 52103,
-      "area_sq_km": 3.2,
-      "lat": 12.971,
-      "lng": 77.537,
-      "zone": "West",
-      "complaint_weight": 1.1,
-      "leakage_weight": 1.1,
-      "polygon": [
-        [
-          77.525,
-          12.959
-        ],
-        [
-          77.549,
-          12.959
-        ],
-        [
-          77.549,
-          12.983
-        ],
-        [
-          77.525,
-          12.983
-        ],
-        [
-          77.525,
-          12.959
-        ]
-      ]
-    },
-    {
-      "name": "HSR Layout",
-      "population_2011": 58234,
-      "area_sq_km": 3.5,
-      "lat": 12.9116,
-      "lng": 77.6389,
-      "zone": "South-East",
-      "complaint_weight": 1.1,
-      "leakage_weight": 1.0,
-      "polygon": [
-        [
-          77.6269,
-          12.8996
-        ],
-        [
-          77.65090000000001,
-          12.8996
-        ],
-        [
-          77.65090000000001,
-          12.9236
-        ],
-        [
-          77.6269,
-          12.9236
-        ],
-        [
-          77.6269,
-          12.8996
-        ]
-      ]
-    },
-    {
-      "name": "Frazer Town",
-      "population_2011": 38210,
+      "name": "BCC Ward 1 — Samgameshwar Nagar",
+      "bcc_ward_number": 1,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
       "area_sq_km": 1.9,
-      "lat": 12.9985,
-      "lng": 77.612,
-      "zone": "Central",
-      "complaint_weight": 1.3,
-      "leakage_weight": 1.5,
-      "polygon": [
-        [
-          77.6,
-          12.9865
-        ],
-        [
-          77.624,
-          12.9865
-        ],
-        [
-          77.624,
-          13.0105
-        ],
-        [
-          77.6,
-          13.0105
-        ],
-        [
-          77.6,
-          12.9865
-        ]
-      ]
-    },
-    {
-      "name": "Basavanagudi",
-      "population_2011": 49876,
-      "area_sq_km": 2.7,
-      "lat": 12.942,
-      "lng": 77.5735,
-      "zone": "South",
-      "complaint_weight": 1.0,
-      "leakage_weight": 1.1,
-      "polygon": [
-        [
-          77.5615,
-          12.93
-        ],
-        [
-          77.5855,
-          12.93
-        ],
-        [
-          77.5855,
-          12.954
-        ],
-        [
-          77.5615,
-          12.954
-        ],
-        [
-          77.5615,
-          12.93
-        ]
-      ]
-    },
-    {
-      "name": "JP Nagar",
-      "population_2011": 69812,
-      "area_sq_km": 4.1,
-      "lat": 12.9068,
-      "lng": 77.585,
-      "zone": "South",
+      "lat": 15.8783,
+      "lng": 74.50848,
+      "zone": "North",
       "complaint_weight": 1.1,
-      "leakage_weight": 1.0,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.573,
-          12.8948
+          74.50048340000001,
+          15.870295100000002
         ],
         [
-          77.597,
-          12.8948
+          74.5164834,
+          15.870295100000002
         ],
         [
-          77.597,
-          12.918800000000001
+          74.5164834,
+          15.8862951
         ],
         [
-          77.573,
-          12.918800000000001
+          74.50048340000001,
+          15.8862951
         ],
         [
-          77.573,
-          12.8948
+          74.50048340000001,
+          15.870295100000002
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Samgameshwar Nagar"
       ]
     },
     {
-      "name": "Bellandur",
-      "population_2011": 44623,
-      "area_sq_km": 5.8,
-      "lat": 12.9352,
-      "lng": 77.6785,
-      "zone": "East",
-      "complaint_weight": 1.3,
-      "leakage_weight": 1.2,
+      "name": "BCC Ward 2 — Sadashiv Nagar",
+      "bcc_ward_number": 2,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.8783,
+      "lng": 74.50848,
+      "zone": "North",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.6665,
-          12.9232
+          74.50048340000001,
+          15.870295100000002
         ],
         [
-          77.6905,
-          12.9232
+          74.5164834,
+          15.870295100000002
         ],
         [
-          77.6905,
-          12.9472
+          74.5164834,
+          15.8862951
         ],
         [
-          77.6665,
-          12.9472
+          74.50048340000001,
+          15.8862951
         ],
         [
-          77.6665,
-          12.9232
+          74.50048340000001,
+          15.870295100000002
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Sadashiv Nagar"
       ]
     },
     {
-      "name": "Sarjapur",
-      "population_2011": 31245,
-      "area_sq_km": 7.2,
-      "lat": 12.8618,
-      "lng": 77.7834,
-      "zone": "South-East",
-      "complaint_weight": 1.0,
-      "leakage_weight": 1.0,
+      "name": "BCC Ward 3 — Veerbhadra Nagar",
+      "bcc_ward_number": 3,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.87084,
+      "lng": 74.52148,
+      "zone": "Central",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.7714,
-          12.8498
+          74.51347870000001,
+          15.8628365
         ],
         [
-          77.7954,
-          12.8498
+          74.5294787,
+          15.8628365
         ],
         [
-          77.7954,
-          12.873800000000001
+          74.5294787,
+          15.878836499999998
         ],
         [
-          77.7714,
-          12.873800000000001
+          74.51347870000001,
+          15.878836499999998
         ],
         [
-          77.7714,
-          12.8498
+          74.51347870000001,
+          15.8628365
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Veerbhadra Nagar"
       ]
     },
     {
-      "name": "Yeshwanthpur",
-      "population_2011": 89234,
-      "area_sq_km": 4.6,
-      "lat": 13.0284,
-      "lng": 77.5368,
-      "zone": "North-West",
-      "complaint_weight": 1.6,
-      "leakage_weight": 1.5,
+      "name": "BCC Ward 4 — Ramteerth Nagar",
+      "bcc_ward_number": 4,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.88523,
+      "lng": 74.54242,
+      "zone": "North",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.5248,
-          13.016399999999999
+          74.5344187,
+          15.877229700000001
         ],
         [
-          77.5488,
-          13.016399999999999
+          74.5504187,
+          15.877229700000001
         ],
         [
-          77.5488,
-          13.0404
+          74.5504187,
+          15.8932297
         ],
         [
-          77.5248,
-          13.0404
+          74.5344187,
+          15.8932297
         ],
         [
-          77.5248,
-          13.016399999999999
+          74.5344187,
+          15.877229700000001
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Ramteerth Nagar"
       ]
     },
     {
-      "name": "Peenya",
-      "population_2011": 78432,
-      "area_sq_km": 5.4,
-      "lat": 13.028,
-      "lng": 77.518,
-      "zone": "North-West",
-      "complaint_weight": 1.7,
-      "leakage_weight": 1.6,
+      "name": "BCC Ward 5 — Mahantesh Nagar",
+      "bcc_ward_number": 5,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.87714,
+      "lng": 74.53318,
+      "zone": "North",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.506,
-          13.016
+          74.5251811,
+          15.8691393
         ],
         [
-          77.53,
-          13.016
+          74.54118109999999,
+          15.8691393
         ],
         [
-          77.53,
-          13.040000000000001
+          74.54118109999999,
+          15.885139299999999
         ],
         [
-          77.506,
-          13.040000000000001
+          74.5251811,
+          15.885139299999999
         ],
         [
-          77.506,
-          13.016
+          74.5251811,
+          15.8691393
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Mahantesh Nagar"
       ]
     },
     {
-      "name": "Nagarbhavi",
-      "population_2011": 52341,
-      "area_sq_km": 4.0,
-      "lat": 12.972,
-      "lng": 77.508,
+      "name": "BCC Ward 6 — Kanabargi",
+      "bcc_ward_number": 6,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.89132,
+      "lng": 74.55407,
+      "zone": "North",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
+      "polygon": [
+        [
+          74.5460656,
+          15.8833164
+        ],
+        [
+          74.5620656,
+          15.8833164
+        ],
+        [
+          74.5620656,
+          15.899316399999998
+        ],
+        [
+          74.5460656,
+          15.899316399999998
+        ],
+        [
+          74.5460656,
+          15.8833164
+        ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Kanabargi"
+      ]
+    },
+    {
+      "name": "BCC Ward 7 — Sambhaji Nagar",
+      "bcc_ward_number": 7,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.85075,
+      "lng": 74.51711,
+      "zone": "Central",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
+      "polygon": [
+        [
+          74.5091088,
+          15.8427451
+        ],
+        [
+          74.5251088,
+          15.8427451
+        ],
+        [
+          74.5251088,
+          15.858745099999998
+        ],
+        [
+          74.5091088,
+          15.858745099999998
+        ],
+        [
+          74.5091088,
+          15.8427451
+        ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Sambhaji Nagar"
+      ]
+    },
+    {
+      "name": "BCC Ward 8 — Khasbag",
+      "bcc_ward_number": 8,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.84551,
+      "lng": 74.52165,
+      "zone": "Central",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
+      "polygon": [
+        [
+          74.513649,
+          15.8375126
+        ],
+        [
+          74.52964899999999,
+          15.8375126
+        ],
+        [
+          74.52964899999999,
+          15.853512599999998
+        ],
+        [
+          74.513649,
+          15.853512599999998
+        ],
+        [
+          74.513649,
+          15.8375126
+        ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Khasbag"
+      ]
+    },
+    {
+      "name": "BCC Ward 9 — Shivateerth Colony",
+      "bcc_ward_number": 9,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.84782,
+      "lng": 74.51729,
+      "zone": "Central",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
+      "polygon": [
+        [
+          74.5092862,
+          15.8398216
+        ],
+        [
+          74.5252862,
+          15.8398216
+        ],
+        [
+          74.5252862,
+          15.855821599999999
+        ],
+        [
+          74.5092862,
+          15.855821599999999
+        ],
+        [
+          74.5092862,
+          15.8398216
+        ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Shivateerth Colony"
+      ]
+    },
+    {
+      "name": "BCC Ward 10 — Shiva Basava Nagar",
+      "bcc_ward_number": 10,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.84782,
+      "lng": 74.51729,
+      "zone": "Central",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
+      "polygon": [
+        [
+          74.5092862,
+          15.8398216
+        ],
+        [
+          74.5252862,
+          15.8398216
+        ],
+        [
+          74.5252862,
+          15.855821599999999
+        ],
+        [
+          74.5092862,
+          15.855821599999999
+        ],
+        [
+          74.5092862,
+          15.8398216
+        ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Shiva Basava Nagar"
+      ]
+    },
+    {
+      "name": "BCC Ward 11 — Shivaji Nagar",
+      "bcc_ward_number": 11,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.84782,
+      "lng": 74.51729,
+      "zone": "Central",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
+      "polygon": [
+        [
+          74.5092862,
+          15.8398216
+        ],
+        [
+          74.5252862,
+          15.8398216
+        ],
+        [
+          74.5252862,
+          15.855821599999999
+        ],
+        [
+          74.5092862,
+          15.855821599999999
+        ],
+        [
+          74.5092862,
+          15.8398216
+        ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Shivaji Nagar"
+      ]
+    },
+    {
+      "name": "BCC Ward 12 — Wadagaon",
+      "bcc_ward_number": 12,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.83653,
+      "lng": 74.52347,
       "zone": "West",
-      "complaint_weight": 1.3,
-      "leakage_weight": 1.3,
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.496,
-          12.959999999999999
+          74.5154742,
+          15.828527600000001
         ],
         [
-          77.52,
-          12.959999999999999
+          74.53147419999999,
+          15.828527600000001
         ],
         [
-          77.52,
-          12.984
+          74.53147419999999,
+          15.8445276
         ],
         [
-          77.496,
-          12.984
+          74.5154742,
+          15.8445276
         ],
         [
-          77.496,
-          12.959999999999999
+          74.5154742,
+          15.828527600000001
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Wadagaon"
       ]
     },
     {
-      "name": "Kengeri",
-      "population_2011": 41230,
-      "area_sq_km": 5.5,
-      "lat": 12.906,
-      "lng": 77.482,
+      "name": "BCC Ward 13 — Vadgaon",
+      "bcc_ward_number": 13,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.83359,
+      "lng": 74.52421,
       "zone": "West",
-      "complaint_weight": 1.2,
-      "leakage_weight": 1.2,
-      "polygon": [
-        [
-          77.47,
-          12.894
-        ],
-        [
-          77.494,
-          12.894
-        ],
-        [
-          77.494,
-          12.918000000000001
-        ],
-        [
-          77.47,
-          12.918000000000001
-        ],
-        [
-          77.47,
-          12.894
-        ]
-      ]
-    },
-    {
-      "name": "Mahalakshmi Layout",
-      "population_2011": 45678,
-      "area_sq_km": 3.2,
-      "lat": 13.015,
-      "lng": 77.548,
-      "zone": "North-West",
       "complaint_weight": 1.1,
-      "leakage_weight": 1.2,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.536,
-          13.003
+          74.51621180000001,
+          15.8255862
         ],
         [
-          77.56,
-          13.003
+          74.5322118,
+          15.8255862
         ],
         [
-          77.56,
-          13.027000000000001
+          74.5322118,
+          15.841586199999998
         ],
         [
-          77.536,
-          13.027000000000001
+          74.51621180000001,
+          15.841586199999998
         ],
         [
-          77.536,
-          13.003
+          74.51621180000001,
+          15.8255862
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Vadgaon"
       ]
     },
     {
-      "name": "RT Nagar",
-      "population_2011": 38901,
-      "area_sq_km": 2.8,
-      "lat": 13.02,
-      "lng": 77.595,
-      "zone": "North",
-      "complaint_weight": 1.2,
-      "leakage_weight": 1.1,
-      "polygon": [
-        [
-          77.583,
-          13.008
-        ],
-        [
-          77.607,
-          13.008
-        ],
-        [
-          77.607,
-          13.032
-        ],
-        [
-          77.583,
-          13.032
-        ],
-        [
-          77.583,
-          13.008
-        ]
-      ]
-    },
-    {
-      "name": "Cox Town",
-      "population_2011": 35670,
-      "area_sq_km": 2.1,
-      "lat": 12.998,
-      "lng": 77.622,
+      "name": "BCC Ward 14 — Shahapur",
+      "bcc_ward_number": 14,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.84007,
+      "lng": 74.51777,
       "zone": "Central",
-      "complaint_weight": 1.4,
-      "leakage_weight": 1.5,
-      "polygon": [
-        [
-          77.61,
-          12.985999999999999
-        ],
-        [
-          77.634,
-          12.985999999999999
-        ],
-        [
-          77.634,
-          13.01
-        ],
-        [
-          77.61,
-          13.01
-        ],
-        [
-          77.61,
-          12.985999999999999
-        ]
-      ]
-    },
-    {
-      "name": "Ulsoor",
-      "population_2011": 42100,
-      "area_sq_km": 2.4,
-      "lat": 12.983,
-      "lng": 77.622,
-      "zone": "Central",
-      "complaint_weight": 1.2,
-      "leakage_weight": 1.3,
-      "polygon": [
-        [
-          77.61,
-          12.971
-        ],
-        [
-          77.634,
-          12.971
-        ],
-        [
-          77.634,
-          12.995000000000001
-        ],
-        [
-          77.61,
-          12.995000000000001
-        ],
-        [
-          77.61,
-          12.971
-        ]
-      ]
-    },
-    {
-      "name": "Domlur",
-      "population_2011": 44560,
-      "area_sq_km": 2.6,
-      "lat": 12.96,
-      "lng": 77.638,
-      "zone": "East",
       "complaint_weight": 1.1,
-      "leakage_weight": 1.0,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.626,
-          12.948
+          74.5097745,
+          15.8320681
         ],
         [
-          77.65,
-          12.948
+          74.5257745,
+          15.8320681
         ],
         [
-          77.65,
-          12.972000000000001
+          74.5257745,
+          15.848068099999999
         ],
         [
-          77.626,
-          12.972000000000001
+          74.5097745,
+          15.848068099999999
         ],
         [
-          77.626,
-          12.948
+          74.5097745,
+          15.8320681
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Shahapur"
       ]
     },
     {
-      "name": "Benson Town",
-      "population_2011": 33450,
-      "area_sq_km": 1.8,
-      "lat": 12.998,
-      "lng": 77.605,
+      "name": "BCC Ward 15 — Hindwadi",
+      "bcc_ward_number": 15,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.83436,
+      "lng": 74.51826,
+      "zone": "West",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
+      "polygon": [
+        [
+          74.51025820000001,
+          15.8263621
+        ],
+        [
+          74.5262582,
+          15.8263621
+        ],
+        [
+          74.5262582,
+          15.842362099999999
+        ],
+        [
+          74.51025820000001,
+          15.842362099999999
+        ],
+        [
+          74.51025820000001,
+          15.8263621
+        ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Hindwadi"
+      ]
+    },
+    {
+      "name": "BCC Ward 16 — Shastri Nagar",
+      "bcc_ward_number": 16,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.84906,
+      "lng": 74.50894,
       "zone": "Central",
-      "complaint_weight": 1.3,
-      "leakage_weight": 1.4,
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.593,
-          12.985999999999999
+          74.5009431,
+          15.8410568
         ],
         [
-          77.617,
-          12.985999999999999
+          74.51694309999999,
+          15.8410568
         ],
         [
-          77.617,
-          13.01
+          74.51694309999999,
+          15.857056799999999
         ],
         [
-          77.593,
-          13.01
+          74.5009431,
+          15.857056799999999
         ],
         [
-          77.593,
-          12.985999999999999
+          74.5009431,
+          15.8410568
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Shastri Nagar"
       ]
     },
     {
-      "name": "Wilson Garden",
-      "population_2011": 51230,
-      "area_sq_km": 2.9,
-      "lat": 12.95,
-      "lng": 77.598,
-      "zone": "South",
-      "complaint_weight": 1.4,
-      "leakage_weight": 1.3,
+      "name": "BCC Ward 17 — Camp",
+      "bcc_ward_number": 17,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.84906,
+      "lng": 74.50894,
+      "zone": "Central",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.586,
-          12.937999999999999
+          74.5009431,
+          15.8410568
         ],
         [
-          77.61,
-          12.937999999999999
+          74.51694309999999,
+          15.8410568
         ],
         [
-          77.61,
-          12.962
+          74.51694309999999,
+          15.857056799999999
         ],
         [
-          77.586,
-          12.962
+          74.5009431,
+          15.857056799999999
         ],
         [
-          77.586,
-          12.937999999999999
+          74.5009431,
+          15.8410568
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Camp"
       ]
     },
     {
-      "name": "Bilekahalli",
-      "population_2011": 47890,
-      "area_sq_km": 3.5,
-      "lat": 12.9,
-      "lng": 77.61,
-      "zone": "South",
-      "complaint_weight": 1.3,
-      "leakage_weight": 1.2,
-      "polygon": [
-        [
-          77.598,
-          12.888
-        ],
-        [
-          77.622,
-          12.888
-        ],
-        [
-          77.622,
-          12.912
-        ],
-        [
-          77.598,
-          12.912
-        ],
-        [
-          77.598,
-          12.888
-        ]
-      ]
-    },
-    {
-      "name": "Bommanahalli",
-      "population_2011": 55670,
-      "area_sq_km": 4.2,
-      "lat": 12.895,
-      "lng": 77.625,
-      "zone": "South-East",
-      "complaint_weight": 1.5,
-      "leakage_weight": 1.4,
-      "polygon": [
-        [
-          77.613,
-          12.883
-        ],
-        [
-          77.637,
-          12.883
-        ],
-        [
-          77.637,
-          12.907
-        ],
-        [
-          77.613,
-          12.907
-        ],
-        [
-          77.613,
-          12.883
-        ]
-      ]
-    },
-    {
-      "name": "Hongasandra",
-      "population_2011": 38900,
-      "area_sq_km": 3.8,
-      "lat": 12.885,
-      "lng": 77.64,
-      "zone": "South-East",
-      "complaint_weight": 1.4,
-      "leakage_weight": 1.3,
-      "polygon": [
-        [
-          77.628,
-          12.873
-        ],
-        [
-          77.652,
-          12.873
-        ],
-        [
-          77.652,
-          12.897
-        ],
-        [
-          77.628,
-          12.897
-        ],
-        [
-          77.628,
-          12.873
-        ]
-      ]
-    },
-    {
-      "name": "Gottigere",
-      "population_2011": 34560,
-      "area_sq_km": 4.5,
-      "lat": 12.86,
-      "lng": 77.59,
-      "zone": "South",
-      "complaint_weight": 1.2,
-      "leakage_weight": 1.1,
-      "polygon": [
-        [
-          77.578,
-          12.847999999999999
-        ],
-        [
-          77.602,
-          12.847999999999999
-        ],
-        [
-          77.602,
-          12.872
-        ],
-        [
-          77.578,
-          12.872
-        ],
-        [
-          77.578,
-          12.847999999999999
-        ]
-      ]
-    },
-    {
-      "name": "Uttarahalli",
-      "population_2011": 56780,
-      "area_sq_km": 4.8,
-      "lat": 12.905,
-      "lng": 77.55,
-      "zone": "South",
-      "complaint_weight": 1.3,
-      "leakage_weight": 1.2,
-      "polygon": [
-        [
-          77.538,
-          12.892999999999999
-        ],
-        [
-          77.562,
-          12.892999999999999
-        ],
-        [
-          77.562,
-          12.917
-        ],
-        [
-          77.538,
-          12.917
-        ],
-        [
-          77.538,
-          12.892999999999999
-        ]
-      ]
-    },
-    {
-      "name": "Padmanabhanagar",
-      "population_2011": 48900,
-      "area_sq_km": 3.3,
-      "lat": 12.918,
-      "lng": 77.56,
+      "name": "BCC Ward 18 — Angol",
+      "bcc_ward_number": 18,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.823,
+      "lng": 74.5031,
       "zone": "South",
       "complaint_weight": 1.1,
-      "leakage_weight": 1.0,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.548,
-          12.905999999999999
+          74.4950977,
+          15.8149951
         ],
         [
-          77.572,
-          12.905999999999999
+          74.5110977,
+          15.8149951
         ],
         [
-          77.572,
-          12.93
+          74.5110977,
+          15.830995099999999
         ],
         [
-          77.548,
-          12.93
+          74.4950977,
+          15.830995099999999
         ],
         [
-          77.548,
-          12.905999999999999
+          74.4950977,
+          15.8149951
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Angol"
       ]
     },
     {
-      "name": "Chamarajpet",
-      "population_2011": 52340,
-      "area_sq_km": 2.5,
-      "lat": 12.958,
-      "lng": 77.568,
-      "zone": "Central",
-      "complaint_weight": 1.5,
-      "leakage_weight": 1.6,
-      "polygon": [
-        [
-          77.556,
-          12.946
-        ],
-        [
-          77.58,
-          12.946
-        ],
-        [
-          77.58,
-          12.97
-        ],
-        [
-          77.556,
-          12.97
-        ],
-        [
-          77.556,
-          12.946
-        ]
-      ]
-    },
-    {
-      "name": "Chickpet",
-      "population_2011": 61200,
-      "area_sq_km": 1.6,
-      "lat": 12.967,
-      "lng": 77.577,
-      "zone": "Central",
-      "complaint_weight": 1.8,
-      "leakage_weight": 1.7,
-      "polygon": [
-        [
-          77.565,
-          12.955
-        ],
-        [
-          77.589,
-          12.955
-        ],
-        [
-          77.589,
-          12.979000000000001
-        ],
-        [
-          77.565,
-          12.979000000000001
-        ],
-        [
-          77.565,
-          12.955
-        ]
-      ]
-    },
-    {
-      "name": "Majestic",
-      "population_2011": 58400,
-      "area_sq_km": 1.4,
-      "lat": 12.977,
-      "lng": 77.571,
-      "zone": "Central",
-      "complaint_weight": 1.6,
-      "leakage_weight": 1.5,
-      "polygon": [
-        [
-          77.559,
-          12.965
-        ],
-        [
-          77.583,
-          12.965
-        ],
-        [
-          77.583,
-          12.989
-        ],
-        [
-          77.559,
-          12.989
-        ],
-        [
-          77.559,
-          12.965
-        ]
-      ]
-    },
-    {
-      "name": "Seshadripuram",
-      "population_2011": 41200,
-      "area_sq_km": 2.0,
-      "lat": 12.99,
-      "lng": 77.58,
-      "zone": "Central",
-      "complaint_weight": 1.3,
-      "leakage_weight": 1.4,
-      "polygon": [
-        [
-          77.568,
-          12.978
-        ],
-        [
-          77.592,
-          12.978
-        ],
-        [
-          77.592,
-          13.002
-        ],
-        [
-          77.568,
-          13.002
-        ],
-        [
-          77.568,
-          12.978
-        ]
-      ]
-    },
-    {
-      "name": "Sadashivanagar",
-      "population_2011": 28900,
-      "area_sq_km": 2.2,
-      "lat": 13.01,
-      "lng": 77.578,
-      "zone": "North",
-      "complaint_weight": 0.8,
-      "leakage_weight": 0.9,
-      "polygon": [
-        [
-          77.566,
-          12.998
-        ],
-        [
-          77.59,
-          12.998
-        ],
-        [
-          77.59,
-          13.022
-        ],
-        [
-          77.566,
-          13.022
-        ],
-        [
-          77.566,
-          12.998
-        ]
-      ]
-    },
-    {
-      "name": "Kammanahalli",
-      "population_2011": 45600,
-      "area_sq_km": 2.4,
-      "lat": 13.015,
-      "lng": 77.638,
-      "zone": "East",
-      "complaint_weight": 1.2,
-      "leakage_weight": 1.1,
-      "polygon": [
-        [
-          77.626,
-          13.003
-        ],
-        [
-          77.65,
-          13.003
-        ],
-        [
-          77.65,
-          13.027000000000001
-        ],
-        [
-          77.626,
-          13.027000000000001
-        ],
-        [
-          77.626,
-          13.003
-        ]
-      ]
-    },
-    {
-      "name": "Kalyan Nagar",
-      "population_2011": 52300,
-      "area_sq_km": 3.0,
-      "lat": 13.028,
-      "lng": 77.645,
-      "zone": "East",
+      "name": "BCC Ward 19 — Raghunath Pet",
+      "bcc_ward_number": 19,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.83482,
+      "lng": 74.50403,
+      "zone": "West",
       "complaint_weight": 1.1,
-      "leakage_weight": 1.0,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.633,
-          13.016
+          74.49602680000001,
+          15.826819700000001
         ],
         [
-          77.657,
-          13.016
+          74.5120268,
+          15.826819700000001
         ],
         [
-          77.657,
-          13.040000000000001
+          74.5120268,
+          15.8428197
         ],
         [
-          77.633,
-          13.040000000000001
+          74.49602680000001,
+          15.8428197
         ],
         [
-          77.633,
-          13.016
+          74.49602680000001,
+          15.826819700000001
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Raghunath Pet"
       ]
     },
     {
-      "name": "Hoodi",
-      "population_2011": 38900,
-      "area_sq_km": 3.2,
-      "lat": 12.988,
-      "lng": 77.728,
-      "zone": "East",
-      "complaint_weight": 1.3,
-      "leakage_weight": 1.2,
+      "name": "BCC Ward 20 — Chidambar Nagar",
+      "bcc_ward_number": 20,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.8271,
+      "lng": 74.50121,
+      "zone": "South",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.716,
-          12.975999999999999
+          74.4932076,
+          15.8190995
         ],
         [
-          77.74,
-          12.975999999999999
+          74.5092076,
+          15.8190995
         ],
         [
-          77.74,
-          13.0
+          74.5092076,
+          15.835099499999998
         ],
         [
-          77.716,
-          13.0
+          74.4932076,
+          15.835099499999998
         ],
         [
-          77.716,
-          12.975999999999999
+          74.4932076,
+          15.8190995
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Chidambar Nagar"
       ]
     },
     {
-      "name": "Varthur",
-      "population_2011": 35600,
-      "area_sq_km": 4.0,
-      "lat": 12.938,
-      "lng": 77.748,
-      "zone": "East",
-      "complaint_weight": 1.2,
-      "leakage_weight": 1.3,
+      "name": "BCC Ward 21 — Tilakwadi",
+      "bcc_ward_number": 21,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.83686,
+      "lng": 74.50193,
+      "zone": "West",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.736,
-          12.926
+          74.4939281,
+          15.828858100000001
         ],
         [
-          77.76,
-          12.926
+          74.5099281,
+          15.828858100000001
         ],
         [
-          77.76,
-          12.950000000000001
+          74.5099281,
+          15.8448581
         ],
         [
-          77.736,
-          12.950000000000001
+          74.4939281,
+          15.8448581
         ],
         [
-          77.736,
-          12.926
+          74.4939281,
+          15.828858100000001
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Tilakwadi"
       ]
     },
     {
-      "name": "KR Puram",
-      "population_2011": 67800,
-      "area_sq_km": 4.5,
-      "lat": 13.02,
-      "lng": 77.695,
-      "zone": "East",
-      "complaint_weight": 1.4,
-      "leakage_weight": 1.3,
+      "name": "BCC Ward 22 — Fourth Gate",
+      "bcc_ward_number": 22,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.8273,
+      "lng": 74.49958,
+      "zone": "South",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.68299999999999,
-          13.008
+          74.4915817,
+          15.8192976
         ],
         [
-          77.707,
-          13.008
+          74.50758169999999,
+          15.8192976
         ],
         [
-          77.707,
-          13.032
+          74.50758169999999,
+          15.835297599999999
         ],
         [
-          77.68299999999999,
-          13.032
+          74.4915817,
+          15.835297599999999
         ],
         [
-          77.68299999999999,
-          13.008
+          74.4915817,
+          15.8192976
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Fourth Gate"
       ]
     },
     {
-      "name": "Mahadevapura",
-      "population_2011": 54300,
-      "area_sq_km": 4.8,
-      "lat": 12.991,
-      "lng": 77.695,
-      "zone": "East",
-      "complaint_weight": 1.3,
-      "leakage_weight": 1.2,
+      "name": "BCC Ward 23 — Udyambag",
+      "bcc_ward_number": 23,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.81746,
+      "lng": 74.49263,
+      "zone": "South",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.68299999999999,
-          12.979
+          74.48462620000001,
+          15.809462900000002
         ],
         [
-          77.707,
-          12.979
+          74.5006262,
+          15.809462900000002
         ],
         [
-          77.707,
-          13.003
+          74.5006262,
+          15.8254629
         ],
         [
-          77.68299999999999,
-          13.003
+          74.48462620000001,
+          15.8254629
         ],
         [
-          77.68299999999999,
-          12.979
+          74.48462620000001,
+          15.809462900000002
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Udyambag"
       ]
     },
     {
-      "name": "Nagawara",
-      "population_2011": 48900,
-      "area_sq_km": 3.6,
-      "lat": 13.045,
-      "lng": 77.625,
+      "name": "BCC Ward 24 — Laxmi Nagar",
+      "bcc_ward_number": 24,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.83108,
+      "lng": 74.49738,
+      "zone": "West",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
+      "polygon": [
+        [
+          74.4893756,
+          15.8230771
+        ],
+        [
+          74.5053756,
+          15.8230771
+        ],
+        [
+          74.5053756,
+          15.839077099999999
+        ],
+        [
+          74.4893756,
+          15.839077099999999
+        ],
+        [
+          74.4893756,
+          15.8230771
+        ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Laxmi Nagar"
+      ]
+    },
+    {
+      "name": "BCC Ward 25 — Maratha Colony",
+      "bcc_ward_number": 25,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.84349,
+      "lng": 74.50122,
+      "zone": "Central",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
+      "polygon": [
+        [
+          74.4932241,
+          15.835490100000001
+        ],
+        [
+          74.5092241,
+          15.835490100000001
+        ],
+        [
+          74.5092241,
+          15.8514901
+        ],
+        [
+          74.4932241,
+          15.8514901
+        ],
+        [
+          74.4932241,
+          15.835490100000001
+        ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Maratha Colony"
+      ]
+    },
+    {
+      "name": "BCC Ward 26 — Rani Channamma Nagar",
+      "bcc_ward_number": 26,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.8271,
+      "lng": 74.4907,
+      "zone": "South",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
+      "polygon": [
+        [
+          74.482695,
+          15.819104000000001
+        ],
+        [
+          74.498695,
+          15.819104000000001
+        ],
+        [
+          74.498695,
+          15.835104
+        ],
+        [
+          74.482695,
+          15.835104
+        ],
+        [
+          74.482695,
+          15.819104000000001
+        ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Rani Channamma Nagar"
+      ]
+    },
+    {
+      "name": "BCC Ward 27 — Kapileshwar Colony",
+      "bcc_ward_number": 27,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.82391,
+      "lng": 74.48225,
+      "zone": "South",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
+      "polygon": [
+        [
+          74.47424620000001,
+          15.8159065
+        ],
+        [
+          74.4902462,
+          15.8159065
+        ],
+        [
+          74.4902462,
+          15.831906499999999
+        ],
+        [
+          74.47424620000001,
+          15.831906499999999
+        ],
+        [
+          74.47424620000001,
+          15.8159065
+        ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Kapileshwar Colony"
+      ]
+    },
+    {
+      "name": "BCC Ward 28 — Nanawadi",
+      "bcc_ward_number": 28,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.84296,
+      "lng": 74.49548,
+      "zone": "Central",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
+      "polygon": [
+        [
+          74.4874843,
+          15.8349556
+        ],
+        [
+          74.5034843,
+          15.8349556
+        ],
+        [
+          74.5034843,
+          15.850955599999999
+        ],
+        [
+          74.4874843,
+          15.850955599999999
+        ],
+        [
+          74.4874843,
+          15.8349556
+        ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Nanawadi"
+      ]
+    },
+    {
+      "name": "BCC Ward 29 — Hindalga",
+      "bcc_ward_number": 29,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.87123,
+      "lng": 74.47154,
       "zone": "North",
-      "complaint_weight": 1.5,
-      "leakage_weight": 1.4,
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.613,
-          13.033
+          74.4635435,
+          15.863225300000002
         ],
         [
-          77.637,
-          13.033
+          74.47954349999999,
+          15.863225300000002
         ],
         [
-          77.637,
-          13.057
+          74.47954349999999,
+          15.8792253
         ],
         [
-          77.613,
-          13.057
+          74.4635435,
+          15.8792253
         ],
         [
-          77.613,
-          13.033
+          74.4635435,
+          15.863225300000002
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Hindalga"
       ]
     },
     {
-      "name": "Thanisandra",
-      "population_2011": 41200,
-      "area_sq_km": 4.2,
-      "lat": 13.06,
-      "lng": 77.635,
+      "name": "BCC Ward 30 — Mazagaon",
+      "bcc_ward_number": 30,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.94157,
+      "lng": 74.32626,
       "zone": "North",
-      "complaint_weight": 1.3,
-      "leakage_weight": 1.2,
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.623,
-          13.048
+          74.3182649,
+          15.9335745
         ],
         [
-          77.647,
-          13.048
+          74.3342649,
+          15.9335745
         ],
         [
-          77.647,
-          13.072000000000001
+          74.3342649,
+          15.949574499999999
         ],
         [
-          77.623,
-          13.072000000000001
+          74.3182649,
+          15.949574499999999
         ],
         [
-          77.623,
-          13.048
+          74.3182649,
+          15.9335745
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Mazagaon"
       ]
     },
     {
-      "name": "Hennur",
-      "population_2011": 37800,
-      "area_sq_km": 3.8,
-      "lat": 13.035,
-      "lng": 77.655,
-      "zone": "North-East",
-      "complaint_weight": 1.2,
-      "leakage_weight": 1.1,
+      "name": "BCC Ward 31 — Hanuman Nagar",
+      "bcc_ward_number": 31,
+      "population_2011": null,
+      "population_estimate_2026": 14354,
+      "area_sq_km": 1.9,
+      "lat": 15.87499,
+      "lng": 74.49209,
+      "zone": "Central",
+      "complaint_weight": 1.1,
+      "leakage_weight": 1.05,
       "polygon": [
         [
-          77.643,
-          13.023
+          74.4840911,
+          15.866989100000001
         ],
         [
-          77.667,
-          13.023
+          74.50009109999999,
+          15.866989100000001
         ],
         [
-          77.667,
-          13.047
+          74.50009109999999,
+          15.8829891
         ],
         [
-          77.643,
-          13.047
+          74.4840911,
+          15.8829891
         ],
         [
-          77.643,
-          13.023
+          74.4840911,
+          15.866989100000001
         ]
+      ],
+      "approximate": true,
+      "localities": [
+        "Hanuman Nagar"
       ]
     },
     {
-      "name": "Jalahalli",
-      "population_2011": 56700,
-      "area_sq_km": 4.0,
-      "lat": 13.048,
-      "lng": 77.548,
-      "zone": "North-West",
-      "complaint_weight": 1.4,
-      "leakage_weight": 1.3,
-      "polygon": [
-        [
-          77.536,
-          13.036
-        ],
-        [
-          77.56,
-          13.036
-        ],
-        [
-          77.56,
-          13.06
-        ],
-        [
-          77.536,
-          13.06
-        ],
-        [
-          77.536,
-          13.036
-        ]
-      ]
-    },
-    {
-      "name": "Mathikere",
-      "population_2011": 61200,
-      "area_sq_km": 3.5,
-      "lat": 13.033,
-      "lng": 77.562,
-      "zone": "North-West",
-      "complaint_weight": 1.3,
-      "leakage_weight": 1.2,
-      "polygon": [
-        [
-          77.55,
-          13.020999999999999
-        ],
-        [
-          77.574,
-          13.020999999999999
-        ],
-        [
-          77.574,
-          13.045
-        ],
-        [
-          77.55,
-          13.045
-        ],
-        [
-          77.55,
-          13.020999999999999
-        ]
-      ]
-    },
-    {
-      "name": "Sanjay Nagar",
-      "population_2011": 34500,
-      "area_sq_km": 2.5,
-      "lat": 13.025,
-      "lng": 77.575,
-      "zone": "North",
+      "name": "BCC Ward 32",
+      "bcc_ward_number": 32,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.83795,
+      "lng": 74.39947,
+      "zone": "West",
       "complaint_weight": 0.9,
       "leakage_weight": 0.9,
       "polygon": [
         [
-          77.563,
-          13.013
+          74.3914717388719,
+          15.829952660381009
         ],
         [
-          77.587,
-          13.013
+          74.40747173887189,
+          15.829952660381009
         ],
         [
-          77.587,
-          13.037
+          74.40747173887189,
+          15.845952660381007
         ],
         [
-          77.563,
-          13.037
+          74.3914717388719,
+          15.845952660381007
         ],
         [
-          77.563,
-          13.013
+          74.3914717388719,
+          15.829952660381009
         ]
-      ]
+      ],
+      "approximate": true,
+      "localities": []
     },
     {
-      "name": "Vidyaranyapura",
-      "population_2011": 42300,
-      "area_sq_km": 4.5,
-      "lat": 13.078,
-      "lng": 77.555,
-      "zone": "North",
-      "complaint_weight": 1.1,
-      "leakage_weight": 1.0,
-      "polygon": [
-        [
-          77.543,
-          13.065999999999999
-        ],
-        [
-          77.56700000000001,
-          13.065999999999999
-        ],
-        [
-          77.56700000000001,
-          13.09
-        ],
-        [
-          77.543,
-          13.09
-        ],
-        [
-          77.543,
-          13.065999999999999
-        ]
-      ]
-    },
-    {
-      "name": "Jakkur",
-      "population_2011": 28900,
-      "area_sq_km": 5.0,
-      "lat": 13.068,
-      "lng": 77.605,
-      "zone": "North",
-      "complaint_weight": 1.0,
-      "leakage_weight": 1.0,
-      "polygon": [
-        [
-          77.593,
-          13.056
-        ],
-        [
-          77.617,
-          13.056
-        ],
-        [
-          77.617,
-          13.08
-        ],
-        [
-          77.593,
-          13.08
-        ],
-        [
-          77.593,
-          13.056
-        ]
-      ]
-    },
-    {
-      "name": "Horamavu",
-      "population_2011": 33400,
-      "area_sq_km": 4.2,
-      "lat": 13.02,
-      "lng": 77.665,
-      "zone": "North-East",
-      "complaint_weight": 1.2,
-      "leakage_weight": 1.1,
-      "polygon": [
-        [
-          77.653,
-          13.008
-        ],
-        [
-          77.677,
-          13.008
-        ],
-        [
-          77.677,
-          13.032
-        ],
-        [
-          77.653,
-          13.032
-        ],
-        [
-          77.653,
-          13.008
-        ]
-      ]
-    },
-    {
-      "name": "Kadugodi",
-      "population_2011": 30100,
-      "area_sq_km": 3.5,
-      "lat": 12.995,
-      "lng": 77.76,
-      "zone": "East",
-      "complaint_weight": 1.2,
-      "leakage_weight": 1.1,
-      "polygon": [
-        [
-          77.748,
-          12.982999999999999
-        ],
-        [
-          77.772,
-          12.982999999999999
-        ],
-        [
-          77.772,
-          13.007
-        ],
-        [
-          77.748,
-          13.007
-        ],
-        [
-          77.748,
-          12.982999999999999
-        ]
-      ]
-    },
-    {
-      "name": "Richmond Town",
-      "population_2011": 25600,
+      "name": "BCC Ward 33",
+      "bcc_ward_number": 33,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
       "area_sq_km": 1.5,
-      "lat": 12.968,
-      "lng": 77.602,
-      "zone": "Central",
-      "complaint_weight": 1.1,
-      "leakage_weight": 1.2,
+      "lat": 15.82856,
+      "lng": 74.40266,
+      "zone": "West",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
       "polygon": [
         [
-          77.59,
-          12.956
+          74.39465815116989,
+          15.820562862287764
         ],
         [
-          77.614,
-          12.956
+          74.41065815116988,
+          15.820562862287764
         ],
         [
-          77.614,
-          12.98
+          74.41065815116988,
+          15.836562862287762
         ],
         [
-          77.59,
-          12.98
+          74.39465815116989,
+          15.836562862287762
         ],
         [
-          77.59,
-          12.956
+          74.39465815116989,
+          15.820562862287764
         ]
-      ]
+      ],
+      "approximate": true,
+      "localities": []
     },
     {
-      "name": "Austin Town",
-      "population_2011": 31200,
-      "area_sq_km": 1.7,
-      "lat": 12.962,
-      "lng": 77.608,
-      "zone": "Central",
-      "complaint_weight": 1.4,
-      "leakage_weight": 1.5,
+      "name": "BCC Ward 34",
+      "bcc_ward_number": 34,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.81951,
+      "lng": 74.40707,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
       "polygon": [
         [
-          77.596,
-          12.95
+          74.3990667038362,
+          15.811509980859578
         ],
         [
-          77.62,
-          12.95
+          74.41506670383619,
+          15.811509980859578
         ],
         [
-          77.62,
-          12.974
+          74.41506670383619,
+          15.827509980859576
         ],
         [
-          77.596,
-          12.974
+          74.3990667038362,
+          15.827509980859576
         ],
         [
-          77.596,
-          12.95
+          74.3990667038362,
+          15.811509980859578
         ]
-      ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 35",
+      "bcc_ward_number": 35,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.8109,
+      "lng": 74.41265,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.40464571062157,
+          15.80290015285407
+        ],
+        [
+          74.42064571062156,
+          15.80290015285407
+        ],
+        [
+          74.42064571062156,
+          15.818900152854068
+        ],
+        [
+          74.40464571062157,
+          15.818900152854068
+        ],
+        [
+          74.40464571062157,
+          15.80290015285407
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 36",
+      "bcc_ward_number": 36,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.80283,
+      "lng": 74.41933,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.41132976277238,
+          15.794834320632562
+        ],
+        [
+          74.42732976277237,
+          15.794834320632562
+        ],
+        [
+          74.42732976277237,
+          15.81083432063256
+        ],
+        [
+          74.41132976277238,
+          15.81083432063256
+        ],
+        [
+          74.41132976277238,
+          15.794834320632562
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 37",
+      "bcc_ward_number": 37,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.79541,
+      "lng": 74.42704,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.41904049588847,
+          15.787407048703193
+        ],
+        [
+          74.43504049588846,
+          15.787407048703193
+        ],
+        [
+          74.43504049588846,
+          15.80340704870319
+        ],
+        [
+          74.41904049588847,
+          15.80340704870319
+        ],
+        [
+          74.41904049588847,
+          15.787407048703193
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 38",
+      "bcc_ward_number": 38,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.78871,
+      "lng": 74.43569,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.42768750867401,
+          15.780705415038515
+        ],
+        [
+          74.443687508674,
+          15.780705415038515
+        ],
+        [
+          74.443687508674,
+          15.796705415038513
+        ],
+        [
+          74.42768750867401,
+          15.796705415038513
+        ],
+        [
+          74.42768750867401,
+          15.780705415038515
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 39",
+      "bcc_ward_number": 39,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.78281,
+      "lng": 74.44517,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.43716942281014,
+          15.77480799016588
+        ],
+        [
+          74.45316942281013,
+          15.77480799016588
+        ],
+        [
+          74.45316942281013,
+          15.790807990165879
+        ],
+        [
+          74.43716942281014,
+          15.790807990165879
+        ],
+        [
+          74.43716942281014,
+          15.77480799016588
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 40",
+      "bcc_ward_number": 40,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.77778,
+      "lng": 74.45538,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.44737507152303,
+          15.76978391599986
+        ],
+        [
+          74.46337507152302,
+          15.76978391599986
+        ],
+        [
+          74.46337507152302,
+          15.785783915999858
+        ],
+        [
+          74.44737507152303,
+          15.785783915999858
+        ],
+        [
+          74.44737507152303,
+          15.76978391599986
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 41",
+      "bcc_ward_number": 41,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.77369,
+      "lng": 74.46618,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.45818480291261,
+          15.76569209521649
+        ],
+        [
+          74.4741848029126,
+          15.76569209521649
+        ],
+        [
+          74.4741848029126,
+          15.781692095216489
+        ],
+        [
+          74.45818480291261,
+          15.781692095216489
+        ],
+        [
+          74.45818480291261,
+          15.76569209521649
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 42",
+      "bcc_ward_number": 42,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.77058,
+      "lng": 74.47747,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.4694718827618,
+          15.762580500673272
+        ],
+        [
+          74.48547188276179,
+          15.762580500673272
+        ],
+        [
+          74.48547188276179,
+          15.77858050067327
+        ],
+        [
+          74.4694718827618,
+          15.77858050067327
+        ],
+        [
+          74.4694718827618,
+          15.762580500673272
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 43",
+      "bcc_ward_number": 43,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.76849,
+      "lng": 74.4891,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.4811039803792,
+          15.760485612971264
+        ],
+        [
+          74.4971039803792,
+          15.760485612971264
+        ],
+        [
+          74.4971039803792,
+          15.776485612971262
+        ],
+        [
+          74.4811039803792,
+          15.776485612971262
+        ],
+        [
+          74.4811039803792,
+          15.760485612971264
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 44",
+      "bcc_ward_number": 44,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.76743,
+      "lng": 74.50094,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.4929447200556,
+          15.7594319927534
+        ],
+        [
+          74.5089447200556,
+          15.7594319927534
+        ],
+        [
+          74.5089447200556,
+          15.775431992753399
+        ],
+        [
+          74.4929447200556,
+          15.775431992753399
+        ],
+        [
+          74.4929447200556,
+          15.7594319927534
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 45",
+      "bcc_ward_number": 45,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.76743,
+      "lng": 74.51286,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.50485527994441,
+          15.7594319927534
+        ],
+        [
+          74.5208552799444,
+          15.7594319927534
+        ],
+        [
+          74.5208552799444,
+          15.775431992753399
+        ],
+        [
+          74.50485527994441,
+          15.775431992753399
+        ],
+        [
+          74.50485527994441,
+          15.7594319927534
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 46",
+      "bcc_ward_number": 46,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.76849,
+      "lng": 74.5247,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.51669601962081,
+          15.760485612971264
+        ],
+        [
+          74.5326960196208,
+          15.760485612971264
+        ],
+        [
+          74.5326960196208,
+          15.776485612971262
+        ],
+        [
+          74.51669601962081,
+          15.776485612971262
+        ],
+        [
+          74.51669601962081,
+          15.760485612971264
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 47",
+      "bcc_ward_number": 47,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.77058,
+      "lng": 74.53633,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.52832811723822,
+          15.762580500673272
+        ],
+        [
+          74.54432811723821,
+          15.762580500673272
+        ],
+        [
+          74.54432811723821,
+          15.77858050067327
+        ],
+        [
+          74.52832811723822,
+          15.77858050067327
+        ],
+        [
+          74.52832811723822,
+          15.762580500673272
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 48",
+      "bcc_ward_number": 48,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.77369,
+      "lng": 74.54762,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.5396151970874,
+          15.76569209521649
+        ],
+        [
+          74.55561519708739,
+          15.76569209521649
+        ],
+        [
+          74.55561519708739,
+          15.781692095216489
+        ],
+        [
+          74.5396151970874,
+          15.781692095216489
+        ],
+        [
+          74.5396151970874,
+          15.76569209521649
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 49",
+      "bcc_ward_number": 49,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.77778,
+      "lng": 74.55842,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.55042492847699,
+          15.76978391599986
+        ],
+        [
+          74.56642492847698,
+          15.76978391599986
+        ],
+        [
+          74.56642492847698,
+          15.785783915999858
+        ],
+        [
+          74.55042492847699,
+          15.785783915999858
+        ],
+        [
+          74.55042492847699,
+          15.76978391599986
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 50",
+      "bcc_ward_number": 50,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.78281,
+      "lng": 74.56863,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.56063057718987,
+          15.77480799016588
+        ],
+        [
+          74.57663057718986,
+          15.77480799016588
+        ],
+        [
+          74.57663057718986,
+          15.790807990165879
+        ],
+        [
+          74.56063057718987,
+          15.790807990165879
+        ],
+        [
+          74.56063057718987,
+          15.77480799016588
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 51",
+      "bcc_ward_number": 51,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.78871,
+      "lng": 74.57811,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.570112491326,
+          15.780705415038515
+        ],
+        [
+          74.58611249132599,
+          15.780705415038515
+        ],
+        [
+          74.58611249132599,
+          15.796705415038513
+        ],
+        [
+          74.570112491326,
+          15.796705415038513
+        ],
+        [
+          74.570112491326,
+          15.780705415038515
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 52",
+      "bcc_ward_number": 52,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.79541,
+      "lng": 74.58676,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.57875950411155,
+          15.787407048703193
+        ],
+        [
+          74.59475950411154,
+          15.787407048703193
+        ],
+        [
+          74.59475950411154,
+          15.80340704870319
+        ],
+        [
+          74.57875950411155,
+          15.80340704870319
+        ],
+        [
+          74.57875950411155,
+          15.787407048703193
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 53",
+      "bcc_ward_number": 53,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.80283,
+      "lng": 74.59447,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.58647023722763,
+          15.794834320632562
+        ],
+        [
+          74.60247023722762,
+          15.794834320632562
+        ],
+        [
+          74.60247023722762,
+          15.81083432063256
+        ],
+        [
+          74.58647023722763,
+          15.81083432063256
+        ],
+        [
+          74.58647023722763,
+          15.794834320632562
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 54",
+      "bcc_ward_number": 54,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.8109,
+      "lng": 74.60115,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.59315428937845,
+          15.80290015285407
+        ],
+        [
+          74.60915428937844,
+          15.80290015285407
+        ],
+        [
+          74.60915428937844,
+          15.818900152854068
+        ],
+        [
+          74.59315428937845,
+          15.818900152854068
+        ],
+        [
+          74.59315428937845,
+          15.80290015285407
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 55",
+      "bcc_ward_number": 55,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.81951,
+      "lng": 74.60673,
+      "zone": "South",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.59873329616381,
+          15.811509980859578
+        ],
+        [
+          74.6147332961638,
+          15.811509980859578
+        ],
+        [
+          74.6147332961638,
+          15.827509980859576
+        ],
+        [
+          74.59873329616381,
+          15.827509980859576
+        ],
+        [
+          74.59873329616381,
+          15.811509980859578
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 56",
+      "bcc_ward_number": 56,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.82856,
+      "lng": 74.61114,
+      "zone": "East",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.60314184883012,
+          15.820562862287764
+        ],
+        [
+          74.61914184883011,
+          15.820562862287764
+        ],
+        [
+          74.61914184883011,
+          15.836562862287762
+        ],
+        [
+          74.60314184883012,
+          15.836562862287762
+        ],
+        [
+          74.60314184883012,
+          15.820562862287764
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 57",
+      "bcc_ward_number": 57,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.83795,
+      "lng": 74.61433,
+      "zone": "East",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.60632826112811,
+          15.829952660381009
+        ],
+        [
+          74.6223282611281,
+          15.829952660381009
+        ],
+        [
+          74.6223282611281,
+          15.845952660381007
+        ],
+        [
+          74.60632826112811,
+          15.845952660381007
+        ],
+        [
+          74.60632826112811,
+          15.829952660381009
+        ]
+      ],
+      "approximate": true,
+      "localities": []
+    },
+    {
+      "name": "BCC Ward 58",
+      "bcc_ward_number": 58,
+      "population_2011": null,
+      "population_estimate_2026": 5742,
+      "area_sq_km": 1.5,
+      "lat": 15.84757,
+      "lng": 74.61626,
+      "zone": "East",
+      "complaint_weight": 0.9,
+      "leakage_weight": 0.9,
+      "polygon": [
+        [
+          74.60825517528698,
+          15.839569288341847
+        ],
+        [
+          74.62425517528698,
+          15.839569288341847
+        ],
+        [
+          74.62425517528698,
+          15.855569288341846
+        ],
+        [
+          74.60825517528698,
+          15.855569288341846
+        ],
+        [
+          74.60825517528698,
+          15.839569288341847
+        ]
+      ],
+      "approximate": true,
+      "localities": []
     }
   ]
 }

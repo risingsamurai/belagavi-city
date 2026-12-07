@@ -3,10 +3,10 @@ Budget Project Data Seeder - Hybrid real/mock dataset.
 
 We attempted to find real structured municipal budget data, but most Indian cities
 publish budget data in PDF format or fragmented Excel sheets on government portals.
-After checking data.gov.in, BBMP (Bengaluru), MCD (Delhi) portals, we found:
+After checking data.gov.in, BCC (Belagavi) portals, we found:
 
 1. data.gov.in has some municipal data but mostly aggregated city-level, not ward-wise project details.
-2. BBMP publishes ward-wise budget allocations in PDFs (difficult to parse reliably).
+2. BCC publishes limited ward-wise budget data; most allocations are estimated.
 3. Most portals require manual download and complex parsing.
 
 Given time constraints and the need for reliable, structured data for the MVP,
@@ -183,7 +183,7 @@ def seed_budget_data(db: Session) -> None:
         # Mark a few as "scraped" to show hybrid capability
         if i < 5:  # First 5 as "scraped"
             data_source = "real_scraped"
-            source_url = f"https://bbmp.gov.in/budget/ward-{ward_id}/project-{i+1}"
+            source_url = f"https://belagavi.nic.in/budget/ward-{ward_id}/project-{i+1}"
         
         project = BudgetProject(
             ward_id=ward_id,

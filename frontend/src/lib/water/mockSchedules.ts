@@ -16,13 +16,13 @@ export interface ScheduledEvent {
 }
 
 export const ZONES = [
-  "Rajajinagar",
-  "Koramangala",
+  "Shahapur",
+  "Hanuman Nagar",
   "Shivajinagar",
   "Malleswaram",
-  "Yeshwanthpur",
-  "JP Nagar",
-  "Jayanagar",
+  "Udyambag",
+  "Vadgaon",
+  "Maratha Colony",
 ] as const;
 
 export type Zone = (typeof ZONES)[number];
@@ -41,7 +41,7 @@ export const MOCK_SCHEDULES: ScheduledEvent[] = [
   // Today
   {
     id: "sched-001",
-    zone: "Rajajinagar",
+    zone: "Shahapur",
     date: daysFromNow(0),
     type: "cutoff-today",
     time: "06:00",
@@ -62,7 +62,7 @@ export const MOCK_SCHEDULES: ScheduledEvent[] = [
   // Tomorrow
   {
     id: "sched-003",
-    zone: "Koramangala",
+    zone: "Hanuman Nagar",
     date: daysFromNow(1),
     type: "supply-diverted",
     time: "08:00",
@@ -72,18 +72,18 @@ export const MOCK_SCHEDULES: ScheduledEvent[] = [
   },
   {
     id: "sched-004",
-    zone: "JP Nagar",
+    zone: "Vadgaon",
     date: daysFromNow(1),
     type: "cutoff-today",
     time: "07:00",
     endTime: "19:00",
-    reason: "Emergency chlorination of the JP Nagar feeder main",
+    reason: "Emergency chlorination of the Vadgaon feeder main",
     severity: "critical",
   },
   // Day after tomorrow
   {
     id: "sched-005",
-    zone: "Yeshwanthpur",
+    zone: "Udyambag",
     date: daysFromNow(2),
     type: "supply-resuming",
     time: "06:00",
@@ -103,7 +103,7 @@ export const MOCK_SCHEDULES: ScheduledEvent[] = [
   // +3 days
   {
     id: "sched-007",
-    zone: "Jayanagar",
+    zone: "Maratha Colony",
     date: daysFromNow(3),
     type: "supply-diverted",
     time: "06:00",
@@ -123,7 +123,7 @@ export const MOCK_SCHEDULES: ScheduledEvent[] = [
   // +4 days
   {
     id: "sched-009",
-    zone: "Rajajinagar",
+    zone: "Shahapur",
     date: daysFromNow(4),
     type: "supply-diverted",
     time: "10:00",
@@ -134,7 +134,7 @@ export const MOCK_SCHEDULES: ScheduledEvent[] = [
   // +5 days
   {
     id: "sched-010",
-    zone: "Koramangala",
+    zone: "Hanuman Nagar",
     date: daysFromNow(5),
     type: "supply-resuming",
     time: "06:00",
@@ -144,7 +144,7 @@ export const MOCK_SCHEDULES: ScheduledEvent[] = [
   // +6 days
   {
     id: "sched-011",
-    zone: "JP Nagar",
+    zone: "Vadgaon",
     date: daysFromNow(6),
     type: "cutoff-today",
     time: "08:00",
@@ -155,7 +155,7 @@ export const MOCK_SCHEDULES: ScheduledEvent[] = [
   // +7 days
   {
     id: "sched-012",
-    zone: "Yeshwanthpur",
+    zone: "Udyambag",
     date: daysFromNow(7),
     type: "supply-diverted",
     time: "07:00",
